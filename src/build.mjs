@@ -23,7 +23,8 @@ const textLink = (url, label, name = 'arrow') => `<a class="text-link" href="${e
 const button = (url, label, variant = 'primary', name = 'arrow') => `<a class="button button-${variant}" href="${e(url)}">${e(label)}${icon(name)}</a>`;
 const headline = (tag, [first, second]) => `<${tag} class="headline">${e(first)} <em>${e(second)}</em></${tag}>`;
 const eyebrow = label => `<p class="eyebrow">${star}${e(label)}</p>`;
-const status = () => '<span class="status" data-status hidden><span class="status-dot"></span><span data-status-text></span></span>';
+const statusInner = '<span class="status-dot"></span><span data-status-text></span>';
+const status = () => `<span class="status" data-status hidden>${statusInner}</span>`;
 const img = (id, alt, attrs = '') => `<img src="/images/${id}.webp" alt="${e(alt)}" ${attrs}>`;
 const address = () => `<span dir="ltr">${b.street}<br>${b.cityLine}, France</span>`;
 const phone = () => `<a class="phone" href="${b.tel}" dir="ltr">${b.phone}</a>`;
@@ -53,7 +54,8 @@ function layout(lang, page, content) {
   const canonical = origin && index >= 0 ? origin + currentPath : '';
   const localeLinks = Object.entries(languages).map(([key,l]) =>
     `<a href="${path(key, index === -1 ? '' : page)}" class="lang-link" lang="${key}" hreflang="${key}" aria-label="${l.label}" ${key === lang ? 'aria-current="true"' : ''}>${l.short}</a>`).join('');
-  const nav = [['', path(lang)], ['carte', path(lang,'carte')], [null, path(lang) + '#infos']].map(([p,href],i) => `<a href="${href}" ${p === page ? 'aria-current="page"' : ''}>${c.nav[i]}</a>`).join('');
+  const nav = [['', path(lang)], ['carte', path(lang,'carte')]].map(([p,href],i) => `<a href="${href}" ${p === page ? 'aria-current="page"' : ''}>${c.nav[i]}</a>`).join('')
+    + `<a class="status nav-status" href="${path(lang)}#infos" data-status>${statusInner}</a>`;
   const logo = `<a class="brand" href="${path(lang)}" aria-label="${b.name} · ${c.nav[0]}"><img src="/images/logo.webp" alt="" width="45" height="45"><span aria-hidden="true">PHOENICIA<small>PIZZERIA</small></span></a>`;
   const schema = {
     '@context':'https://schema.org', '@type':'Restaurant', name:b.name, servesCuisine:['Pizza','Libanaise'],
