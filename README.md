@@ -1,0 +1,15 @@
+# Phoenicia Pizzeria
+
+Site vitrine trilingue d’une pizzeria lilloise, réalisé avec le blueprint ZA’ATAR. Les pages sont rendues en HTML statique. JavaScript gère l’état d’ouverture, le plan, la navigation mobile et les photos.
+
+```sh
+npm run build
+npm run check
+npm start
+```
+
+Le serveur d’aperçu écoute sur le port 3000. Les pages françaises sont à `/`, `/carte` et `/infos`. L’anglais et l’arabe se trouvent sous `/en` et `/ar`. Un lien comme `/carte?cat=libanais` ouvre directement la catégorie.
+
+Les coordonnées et horaires sont dans `src/business.mjs`, la carte dans `src/menu.mjs`, et les textes dans `src/copy.mjs`. Les sources et points à confirmer se trouvent dans `docs/`.
+
+Pour Cloudflare, définir le domaine public avec `SITE_URL=https://votre-domaine.fr npm run build` et publier le répertoire `dist/` comme site statique. Le fichier `404.html` doit être servi pour les routes absentes avec un statut 404. La construction sans `SITE_URL` est destinée à l’aperçu et désactive l’indexation. Vérifier les points ouverts dans les documents avant publication.

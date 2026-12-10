@@ -1,0 +1,11 @@
+{
+  "name": "phoenicia-pizzeria",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "start": "node src/serve.mjs",
+    "check": "node src/check.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
