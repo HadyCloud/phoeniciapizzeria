@@ -18,7 +18,7 @@ for (const lang of Object.keys(languages)) {
   assert.deepEqual(Object.keys(copy[lang]).sort(), Object.keys(copy.fr).sort());
   assert.equal(copy[lang].categories.length,menu.length);
   assert.equal(copy[lang].categoryLong.length,menu.length);
-  for (const page of ['', 'carte/', 'infos/']) {
+  for (const page of ['', 'carte/']) {
     const file = await readFile(`dist/${lang === 'fr' ? '' : lang+'/'}${page}index.html`,'utf8');
     assert.ok(file.includes(`<html lang="${lang}" dir="${languages[lang].dir}">`));
     const schema = JSON.parse(file.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);

@@ -21,9 +21,6 @@ function refreshHours() {
     pill.classList.toggle('is-open',open);
     pill.hidden = false;
   });
-  document.querySelectorAll('[data-day]').forEach(row => {
-    row.querySelector('.today').hidden = Number(row.dataset.day) !== day;
-  });
 }
 refreshHours();
 setInterval(refreshHours,30_000);

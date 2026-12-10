@@ -5,7 +5,7 @@ import { copy, languages } from './copy.mjs';
 import { menuDescription } from './menu-locales.mjs';
 
 const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : '';
-const pages = ['', 'carte', 'infos'];
+const pages = ['', 'carte'];
 const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const path = (lang, page = '') => '/' + [lang === 'fr' ? '' : lang, page].filter(Boolean).join('/');
 const e = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
@@ -44,17 +44,16 @@ const photoCopy = {
   'fresh-pizza':['Pizza garnie de roquette et de tomates','Pizza topped with rocket and tomatoes','بيتزا بالجرجير والطماطم'],
 };
 const photoAlt = (id, lang) => photoCopy[id][Object.keys(languages).indexOf(lang)];
-const media = ['hero', 'facade', 'salle', 'margherita', 'vegetarienne', 'calzone', 'fresh-pizza'];
 
 function layout(lang, page, content) {
   const c = copy[lang], locale = languages[lang], index = pages.indexOf(page);
   const title = c.meta[index] || `404 · ${b.name}`;
-  const desc = [c.heroLead, c.menuLead, c.infoLead][index] || c.errorLead;
+  const desc = [c.heroLead, c.menuLead][index] || c.errorLead;
   const currentPath = path(lang, page);
   const canonical = origin && index >= 0 ? origin + currentPath : '';
   const localeLinks = Object.entries(languages).map(([key,l]) =>
     `<a href="${path(key, index === -1 ? '' : page)}" class="lang-link" lang="${key}" hreflang="${key}" aria-label="${l.label}" ${key === lang ? 'aria-current="true"' : ''}>${l.short}</a>`).join('');
-  const nav = pages.map((p,i) => `<a href="${path(lang,p)}" ${p === page ? 'aria-current="page"' : ''}>${c.nav[i]}</a>`).join('');
+  const nav = [['', path(lang)], ['carte', path(lang,'carte')], [null, path(lang) + '#infos']].map(([p,href],i) => `<a href="${href}" ${p === page ? 'aria-current="page"' : ''}>${c.nav[i]}</a>`).join('');
   const logo = `<a class="brand" href="${path(lang)}" aria-label="${b.name} · ${c.nav[0]}"><img src="/images/logo.webp" alt="" width="45" height="45"><span aria-hidden="true">PHOENICIA<small>PIZZERIA</small></span></a>`;
   const schema = {
     '@context':'https://schema.org', '@type':'Restaurant', name:b.name, servesCuisine:['Pizza','Libanaise'],
@@ -95,14 +94,12 @@ ${index === -1 ? '' : `<script type="application/ld+json">${JSON.stringify(schem
 <dialog id="mobile-menu" class="mobile-menu"><div class="mobile-menu-inner"><div class="dialog-top">${logo}<button type="button" data-close aria-label="${c.close}">${icon('close')}</button></div><nav>${nav}</nav><div class="languages" role="group" aria-label="${c.language}">${localeLinks}</div><p>${address()}</p>${phone()}</div></dialog>
 </header>
 <main id="main">${content}</main>
-<footer class="footer"><div class="wrap footer-grid"><div>${logo}<p>${address()}</p></div><nav aria-label="${c.footerNav}">${nav}</nav><div>${textLink(b.uber,c.delivery,'external')}${textLink(b.facebook,'Facebook','external')}${textLink(b.google.profile,c.google,'external')}</div></div>
-<div class="wrap legal"><details><summary>${c.legal}</summary><p dir="ltr">${b.legal.name} · SIREN ${b.legal.siren} · SIRET ${b.legal.siret}<br>${b.street}, ${b.cityLine}</p></details><p>${c.privacy}</p><small>© ${new Date().getFullYear()} ${b.name}</small></div></footer>
 <nav class="mobile-actions" aria-label="${c.visit}"><a href="${b.tel}">${icon('phone')}${c.call}</a><a href="${e(b.google.directions)}">${icon('pin')}${c.directions}</a><a href="${path(lang,'carte')}">${icon('book')}${c.nav[1]}</a></nav>
 <dialog class="lightbox" id="photo-dialog" aria-label="${c.photoControls}"><div class="lightbox-inner"><button type="button" data-close aria-label="${c.close}">${icon('close')}</button><button type="button" data-light-prev aria-label="${c.previous}">${icon('left')}</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" data-light-next aria-label="${c.next}">${icon('chevron')}</button></div></dialog>
 </body></html>`;
 }
 
-function location(lang, full = false) {
+function location(lang) {
   const c = copy[lang];
   const { lat,lng } = b.coordinates;
   const bbox = [lng-.004,lat-.0019,lng+.004,lat+.0019].join(',');
@@ -116,8 +113,7 @@ ${textLink(b.google.directions,c.mapFallback,'external')}</div></div>
 <div class="visit-card">${eyebrow(c.findLabel)}${headline('h2',c.findTitle)}
 <dl class="visit-facts"><div><dt>${c.address}</dt><dd>${address()}</dd></div><div><dt>${c.phone}</dt><dd>${phone()}</dd></div><div><dt>${c.hours} · ${c.daily}</dt><dd>${intervals(b.hours[0],c)}</dd></div></dl>
 <div class="visit-status">${status()}<a class="hours-source" href="${e(b.google.profile)}">${c.hoursSource}</a></div>
-<div class="buttons">${button(b.google.directions,c.directions,'primary','pin')}${textLink(full?b.google.profile:path(lang,'infos'),full?c.google:c.nav[2],full?'external':'arrow')}</div></div>
-${full ? `<div class="weekly"><table><caption>${c.hours}</caption><tbody>${b.hours.map((hours,i)=>`<tr data-day="${i}"><th scope="row">${weekday(i,languages[lang].tag)} <span class="today" hidden>${c.today}</span></th><td>${intervals(hours,c)}</td></tr>`).join('')}</tbody></table><p>${c.hoursFoot}</p></div>` : ''}
+<div class="buttons">${button(b.google.directions,c.directions,'primary','pin')}${textLink(b.google.profile,c.google,'external')}</div></div>
 </div></section>`;
 }
 
@@ -126,14 +122,14 @@ function home(lang) {
   const heroIds = ['hero','facade','salle'];
   const rating = b.google.rating.toLocaleString(languages[lang].tag);
   return `<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy">${eyebrow(c.eyebrow)}${headline('h1',[c.heroName,c.heroPunch])}<p class="hero-lead">${c.heroLead}</p>
+<div class="hero-copy">${headline('h1',[c.heroName,c.heroPunch])}<p class="hero-lead">${c.heroLead}</p>
 <div class="buttons">${button(path(lang,'carte'),c.discover)}${button(b.google.directions,c.visit,'outline','pin')}</div>
 <div class="hero-meta">${status()}<a class="hero-rating" href="#avis"><span aria-hidden="true">★</span> <b>${rating}</b> <span>Google</span></a></div></div>
 <figure class="hero-figure" data-slider aria-label="${c.photoControls}"><div class="arch-frame"><div class="arch-photo">${heroIds.map((id,i)=>img(id,id==='hero'?c.heroAlt:photoAlt(id,lang),i===0?'fetchpriority="high" width="1300" height="1000"':'hidden loading="lazy" decoding="async"')).join('')}</div>
 <div class="stamp">${star}<span>${c.stamp.join('<br>')}</span>${star}</div></div>
 <figcaption><span>${c.photoCaption}</span><span class="slider-controls"><button type="button" data-prev aria-label="${c.previous}">${icon('left')}</button><span data-slide-count aria-live="polite">01 / 03</span><button type="button" data-next aria-label="${c.next}">${icon('chevron')}</button></span></figcaption>
 </figure></div></section>
-<div class="signatures section" id="signatures"><div class="wrap"><div class="section-heading">${eyebrow(c.menuLabel)}${headline('h2',c.signatures)}<p>${c.signaturesLead}</p></div>
+<div class="signatures section" id="signatures"><div class="wrap"><div class="section-heading">${headline('h2',c.signatures)}<p>${c.signaturesLead}</p></div>
 <div class="signature-grid">${signatures.map(([name,description,first,,id])=>`<article class="signature">
 <a class="signature-photo" href="${path(lang,'carte')}?cat=tomate#${id}" aria-label="${e(name)} · ${c.nav[1]}">${img(id,photoAlt(id,lang),'loading="lazy" width="750" height="600"')}</a>
 <div class="dish-line"><h3 lang="fr">${e(name)}</h3><span>${c.from} <b>${price(first,lang)}</b></span></div></article>`).join('')}</div>
@@ -151,7 +147,7 @@ function photoButton(id, alt, caption = alt) {
 
 function menuPage(lang) {
   const c = copy[lang];
-  return `<section class="page-hero"><div class="wrap">${eyebrow(b.name)}${headline('h1',c.menuTitle)}<p>${c.menuLead}</p><div class="buttons">${button(b.menuPdf,c.pdf,'outline','external')}${textLink(b.google.review,c.leaveReview,'external')}</div></div></section>
+  return `<section class="page-hero"><div class="wrap">${eyebrow(b.name)}${headline('h1',c.menuTitle)}<p>${c.menuLead}</p><div class="buttons">${button(b.google.review,c.leaveReview,'primary','external')}</div></div></section>
 <div class="category-bar"><nav class="wrap categories" aria-label="${c.menuNav}">${menu.map((category,i)=>`<a href="#${category.id}"><span>${romans[i]}</span>${c.categories[i]}</a>`).join('')}</nav></div>
 <div class="section menu-body"><div class="wrap menu-layout"><div>${menu.map((category,i)=>`<section class="menu-category" id="${category.id}">${eyebrow(romans[i])}<h2>${c.categoryLong[i]}</h2>${category.id==='pates'?`<p>${c.pastaNote}</p>`:''}
 ${category.sizes?`<div class="size-key"><span>L · 30 cm</span><span>XL · 36 cm</span></div>`:''}
@@ -160,22 +156,13 @@ ${category.id==='creme'?`<p class="menu-note">${c.extraNote}</p>`:''}</section>`
 <aside class="menu-side"><div class="menu-cover">${img('hero',c.heroAlt,'loading="lazy" width="680" height="650"')}</div><div class="buttons">${button(b.tel,c.callHouse,'primary','phone')}${textLink(b.uber,c.delivery,'external')}</div></aside></div></div>`;
 }
 
-function infos(lang) {
-  const c = copy[lang];
-  const faqLinks = [button(b.tel,c.call,'outline','phone'),textLink(path(lang,'carte'),c.nav[1]),textLink(b.uber,c.delivery,'external'),textLink(b.google.directions,c.directions,'external')];
-  return `<section class="page-hero"><div class="wrap">${eyebrow(b.name)}${headline('h1',c.infoTitle)}<p>${c.infoLead}</p><div class="buttons">${button(b.google.directions,c.directions,'outline','pin')}</div></div></section>
-${location(lang,true)}
-<section class="section gallery-section"><div class="wrap"><div class="section-heading">${eyebrow(c.galleryLabel)}${headline('h2',c.galleryTitle)}<p>${c.storyLead}</p></div><div class="gallery">${media.slice(1).map(id=>photoButton(id,photoAlt(id,lang))).join('')}</div><div class="section-end">${textLink(b.google.photos,c.googlePhotos,'external')}</div></div></section>
-<section class="section faq"><div class="wrap faq-grid">${headline('h2',c.faqTitle)}<div>${c.faq.map(([q,a],i)=>`<details><summary>${q}<span aria-hidden="true"></span></summary><p>${a}</p><div>${faqLinks[i]}</div></details>`).join('')}</div></div></section>`;
-}
-
 await mkdir('dist',{recursive:true});
 await cp('public','dist',{recursive:true});
 for (const lang of Object.keys(languages)) {
   for (const [i,page] of pages.entries()) {
     const dir = 'dist' + path(lang,page);
     await mkdir(dir,{recursive:true});
-    await writeFile(dir+'/index.html',layout(lang,page,[home,menuPage,infos][i](lang)));
+    await writeFile(dir+'/index.html',layout(lang,page,[home,menuPage][i](lang)));
   }
 }
 const fr = copy.fr;

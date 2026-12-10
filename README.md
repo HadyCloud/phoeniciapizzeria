@@ -8,7 +8,7 @@ npm run check
 npm start
 ```
 
-Le serveur d’aperçu écoute sur le port 3000. Les pages françaises sont à `/`, `/carte` et `/infos`. L’anglais et l’arabe se trouvent sous `/en` et `/ar`. Un lien comme `/carte?cat=libanais` ouvre directement la catégorie.
+Le serveur d’aperçu écoute sur le port 3000. Les pages françaises sont à `/` et `/carte`. Les infos pratiques (plan, horaires, itinéraire) sont en bas de l’accueil, à l’ancre `#infos`. L’anglais et l’arabe se trouvent sous `/en` et `/ar`. Un lien comme `/carte?cat=libanais` ouvre directement la catégorie.
 
 Les coordonnées et horaires sont dans `src/business.mjs`, la carte dans `src/menu.mjs`, et les textes dans `src/copy.mjs`. Les sources et points à confirmer se trouvent dans `docs/`.
 
