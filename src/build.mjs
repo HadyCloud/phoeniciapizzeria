@@ -110,7 +110,7 @@ function location(lang) {
 <div class="map" data-map="${e(mapUrl)}"><div class="map-placeholder">
 <span class="map-pin" aria-hidden="true">${icon('pin')}</span>
 <span dir="ltr">${b.street}<br><small>${b.cityLine}</small></span>
-<button class="button button-outline" data-map-button type="button">${c.mapButton}${icon('arrow')}</button>
+<button class="button button-outline" data-map-button type="button" hidden>${c.mapButton}${icon('arrow')}</button>
 ${textLink(b.google.directions,c.mapFallback,'external')}</div></div>
 <div class="visit-card">${eyebrow(c.findLabel)}${headline('h2',c.findTitle)}
 <dl class="visit-facts"><div><dt>${c.address}</dt><dd>${address()}</dd></div><div><dt>${c.phone}</dt><dd>${phone()}</dd></div><div><dt>${c.hours} · ${c.daily}</dt><dd>${intervals(b.hours[0],c)}</dd></div></dl>

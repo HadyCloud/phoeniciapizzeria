@@ -88,24 +88,36 @@ lightbox.addEventListener('click',event => {
 
 document.querySelectorAll('[data-map]').forEach(map => {
   const button = map.querySelector('[data-map-button]');
-  button.addEventListener('click',() => {
-    button.disabled = true;
-    const frame = document.createElement('iframe');
+  let frame;
+  const load = manual => {
+    if (frame) return;
+    button.hidden = true;
+    frame = document.createElement('iframe');
     frame.title = settings.map;
     frame.referrerPolicy = 'no-referrer';
     frame.addEventListener('load',() => {
       clearTimeout(timeout);
       map.querySelector('.map-placeholder').hidden = true;
-      frame.focus();
+      if (manual) frame.focus();
     },{once:true});
     const timeout = setTimeout(() => {
       frame.remove();
-      button.disabled = false;
-      button.focus();
+      frame = undefined;
+      button.hidden = false;
+      if (manual) button.focus();
     },9000);
     frame.src = map.dataset.map;
     map.append(frame);
-  });
+  };
+  button.addEventListener('click',() => load(true));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries,observer) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        load(false);
+      }
+    },{rootMargin:'400px'}).observe(map);
+  } else load(false);
 });
 
 const categoryLinks = [...document.querySelectorAll('.categories a')];
