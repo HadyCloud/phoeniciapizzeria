@@ -99,6 +99,9 @@ ${index === -1 ? '' : `<script type="application/ld+json">${JSON.stringify(schem
 </body></html>`;
 }
 
+const reviewCard = (c, r) => `<article class="review"><span class="stars" aria-label="${c.reviewStars(r.stars)}">${stars(r.stars)}</span><blockquote lang="${r.lang}" dir="ltr">« ${r.excerpt && r.author==='Hazel R.'?'… ':''}${e(r.quote)}${r.excerpt?' …':''} »</blockquote><div><cite>${e(r.author)}</cite><span>Google</span></div></article>`;
+const marqueeRow = (c, items) => `<div class="marquee-row"><div class="marquee-track" style="--n:${items.length}">${[0,1].map(i => `<div class="marquee-set"${i ? ' aria-hidden="true"' : ''}>${items.map(r => reviewCard(c,r)).join('')}</div>`).join('')}</div></div>`;
+
 function location(lang) {
   const c = copy[lang];
   const { lat,lng } = b.coordinates;
@@ -132,10 +135,11 @@ function home(lang) {
 <a class="signature-photo" href="${path(lang,'carte')}?cat=tomate#${id}" aria-label="${e(name)} · ${c.nav[1]}">${img(id,photoAlt(id,lang),'loading="lazy" width="750" height="600"')}</a>
 <div class="dish-line"><h3 lang="fr">${e(name)}</h3><span>${c.from} <b>${price(first,lang)}</b></span></div></article>`).join('')}</div>
 <div class="section-end">${button(path(lang,'carte'),c.fullMenu,'outline')}</div></div></div>
-<section class="reviews section" id="avis"><div class="wrap"><div class="reviews-grid"><div>${headline('h2',c.reviewsTitle)}
+<section class="reviews section" id="avis"><div class="wrap"><div class="reviews-grid"><div class="reviews-intro">${headline('h2',c.reviewsTitle)}
 <div class="rating-box"><span class="stars" aria-hidden="true">★★★★★</span><strong>${rating}<small>/5</small></strong><span>${c.reviewsCount(b.google.count)}</span></div>
 <div class="review-links">${button(b.google.review,c.leaveReview,'gold','external')}</div></div>
-<div class="review-list">${reviews.map(r=>`<article class="review"><span class="stars" aria-label="${c.reviewStars(r.stars)}">${stars(r.stars)}</span><blockquote lang="${r.lang}" dir="ltr">« ${r.excerpt && r.author==='Hazel R.'?'… ':''}${e(r.quote)}${r.excerpt?' …':''} »</blockquote><div><cite>${e(r.author)}</cite><span>Google</span></div></article>`).join('')}</div></div></div></section>
+<div class="review-list">${reviews.map(r=>reviewCard(c,r)).join('')}</div>
+<div class="review-marquee">${marqueeRow(c,reviews.filter((_,i)=>i%2===0))}${marqueeRow(c,reviews.filter((_,i)=>i%2===1))}</div></div></div></section>
 ${location(lang)}`;
 }
 
