@@ -90,7 +90,7 @@ ${index === -1 ? '' : `<script type="application/ld+json">${JSON.stringify(schem
 <a class="skip" href="#main">${c.skip}</a>
 <div class="ticker"><div class="wrap ticker-inner">${c.ticker.map(label=>`<span>${star}${label}</span>`).join('')}</div></div>
 <header class="header">
-<div class="wrap header-inner">${logo}<nav class="desktop-nav" aria-label="${c.navToggle}">${nav}</nav><div class="header-side"><div class="languages" role="group" aria-label="${c.language}">${localeLinks}</div>${button(b.tel,c.call,'header','phone')}<button class="menu-toggle" type="button" aria-label="${c.navToggle}" aria-controls="mobile-menu" aria-expanded="false">${icon('menu')}</button></div></div>
+<div class="wrap header-inner">${logo}<a class="status nav-status-inline" href="${path(lang)}#infos" data-status>${statusInner}</a><nav class="desktop-nav" aria-label="${c.navToggle}">${nav}</nav><div class="header-side"><div class="languages" role="group" aria-label="${c.language}">${localeLinks}</div>${button(b.tel,c.call,'header','phone')}<button class="menu-toggle" type="button" aria-label="${c.navToggle}" aria-controls="mobile-menu" aria-expanded="false">${icon('menu')}</button></div></div>
 <dialog id="mobile-menu" class="mobile-menu"><div class="mobile-menu-inner"><div class="dialog-top">${logo}<button type="button" data-close aria-label="${c.close}">${icon('close')}</button></div><nav>${nav}</nav><div class="languages" role="group" aria-label="${c.language}">${localeLinks}</div><p>${address()}</p>${phone()}</div></dialog>
 </header>
 <main id="main">${content}</main>

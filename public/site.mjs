@@ -13,11 +13,14 @@ function refreshHours() {
     ? `${Number(hour)}h${minute === '00' ? '' : minute}`
     : time;
   const nextDay = offset > 1 ? new Intl.DateTimeFormat(lang,{weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,11,7+((day+offset)%7)))) : '';
-  const label = open
-    ? `${timing.open} · ${timing.until} ${clock}`
-    : time ? `${timing.closed} · ${nextDay || (offset === 1 ? timing.tomorrow : timing.opens)} ${clock}` : timing.closed;
+  const head = open ? timing.open : timing.closed;
+  const detail = open
+    ? `${timing.until} ${clock}`
+    : time ? `${nextDay || (offset === 1 ? timing.tomorrow : timing.opens)} ${clock}` : '';
+  const piece = (text,className) => Object.assign(document.createElement('span'),{textContent:text,className});
+  const parts = detail ? [piece(head),piece(' · ','status-sep'),piece(detail)] : [piece(head)];
   document.querySelectorAll('[data-status]').forEach(pill => {
-    pill.querySelector('[data-status-text]').textContent = label;
+    pill.querySelector('[data-status-text]').replaceChildren(...parts.map(part => part.cloneNode(true)));
     pill.classList.toggle('is-open',open);
     pill.hidden = false;
   });
