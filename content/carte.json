@@ -1,0 +1,1202 @@
+{
+  "version": 1,
+  "languages": [
+    "fr",
+    "en",
+    "ar"
+  ],
+  "categories": [
+    {
+      "id": "tomate",
+      "name": {
+        "fr": "Pizzas, base tomate",
+        "en": "Tomato-base pizzas",
+        "ar": "بيتزا بصلصة الطماطم"
+      },
+      "priceLabels": [
+        {
+          "fr": "L",
+          "en": "L",
+          "ar": "L"
+        },
+        {
+          "fr": "XL",
+          "en": "XL",
+          "ar": "XL"
+        }
+      ],
+      "site": {
+        "tab": {
+          "fr": "Pizzas tomate",
+          "en": "Tomato pizzas",
+          "ar": "بيتزا بالطماطم"
+        },
+        "sizes": [
+          "30 cm",
+          "36 cm"
+        ]
+      },
+      "items": [
+        {
+          "id": "margherita",
+          "name": {
+            "fr": "Margherita",
+            "en": "Margherita",
+            "ar": "Margherita"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, origan",
+            "en": "Tomato sauce, mozzarella, oregano",
+            "ar": "صلصة الطماطم، موزاريلا، أوريغانو"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 890
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1500
+            }
+          ],
+          "photo": {
+            "small": "public/images/margherita.webp",
+            "large": "public/images/margherita.webp"
+          },
+          "featured": true
+        },
+        {
+          "id": "vegetarienne",
+          "name": {
+            "fr": "Végétarienne",
+            "en": "Végétarienne",
+            "ar": "Végétarienne"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, poivrons, champignons, oignons, olives, tomates",
+            "en": "Tomato sauce, mozzarella, peppers, mushrooms, onions, olives, tomatoes",
+            "ar": "صلصة الطماطم، موزاريلا، فلفل، فطر، بصل، زيتون، طماطم"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 990
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1600
+            }
+          ],
+          "photo": {
+            "small": "public/images/vegetarienne.webp",
+            "large": "public/images/vegetarienne.webp"
+          },
+          "featured": true
+        },
+        {
+          "id": "reine",
+          "name": {
+            "fr": "Reine",
+            "en": "Reine",
+            "ar": "Reine"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, jambon, champignons",
+            "en": "Tomato sauce, mozzarella, ham, mushrooms",
+            "ar": "صلصة الطماطم، موزاريلا، هام، فطر"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 990
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1600
+            }
+          ]
+        },
+        {
+          "id": "coque",
+          "name": {
+            "fr": "Coque",
+            "en": "Coque",
+            "ar": "Coque"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, jambon, oignons, champignons, œuf",
+            "en": "Tomato sauce, mozzarella, ham, onions, mushrooms, egg",
+            "ar": "صلصة الطماطم، موزاريلا، هام، بصل، فطر، بيض"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "chicken",
+          "name": {
+            "fr": "Chicken",
+            "en": "Chicken",
+            "ar": "Chicken"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, poulet épicé, poivrons, oignons, olives",
+            "en": "Tomato sauce, mozzarella, spicy chicken, peppers, onions, olives",
+            "ar": "صلصة الطماطم، موزاريلا، دجاج متبّل حار، فلفل، بصل، زيتون"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "orientale",
+          "name": {
+            "fr": "Orientale",
+            "en": "Orientale",
+            "ar": "Orientale"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, œuf, merguez, poivrons, oignons, olives",
+            "en": "Tomato sauce, mozzarella, egg, merguez sausage, peppers, onions, olives",
+            "ar": "صلصة الطماطم، موزاريلا، بيض، نقانق مرقاز، فلفل، بصل، زيتون"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "royale",
+          "name": {
+            "fr": "Royale",
+            "en": "Royale",
+            "ar": "Royale"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, bœuf épicé, merguez, poivrons, oignons",
+            "en": "Tomato sauce, mozzarella, spicy beef, merguez sausage, peppers, onions",
+            "ar": "صلصة الطماطم، موزاريلا، لحم بقري متبّل حار، نقانق مرقاز، فلفل، بصل"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "calzone",
+          "name": {
+            "fr": "Calzone (soufflée)",
+            "en": "Calzone (soufflée)",
+            "ar": "Calzone (soufflée)"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, œuf, champignons, jambon",
+            "en": "Tomato sauce, mozzarella, egg, mushrooms, ham",
+            "ar": "صلصة الطماطم، موزاريلا، بيض، فطر، هام"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ],
+          "photo": {
+            "small": "public/images/calzone.webp",
+            "large": "public/images/calzone.webp"
+          },
+          "featured": true
+        },
+        {
+          "id": "3-fromages",
+          "name": {
+            "fr": "3 Fromages",
+            "en": "3 Fromages",
+            "ar": "3 Fromages"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, bleu, chèvre",
+            "en": "Tomato sauce, mozzarella, blue cheese, goat’s cheese",
+            "ar": "صلصة الطماطم، موزاريلا، جبنة زرقاء، جبنة ماعز"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "marine",
+          "name": {
+            "fr": "Marine",
+            "en": "Marine",
+            "ar": "Marine"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, poulpe, crevettes, calamars, olives, ail, persil",
+            "en": "Tomato sauce, mozzarella, octopus, prawns, squid, olives, garlic, parsley",
+            "ar": "صلصة الطماطم، موزاريلا، أخطبوط، روبيان، حبار، زيتون، ثوم، بقدونس"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "neptune",
+          "name": {
+            "fr": "Neptune",
+            "en": "Neptune",
+            "ar": "Neptune"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, thon, œuf, olives, ail, persil",
+            "en": "Tomato sauce, mozzarella, tuna, egg, olives, garlic, parsley",
+            "ar": "صلصة الطماطم، موزاريلا، تونة، بيض، زيتون، ثوم، بقدونس"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "sicilienne",
+          "name": {
+            "fr": "Sicilienne",
+            "en": "Sicilienne",
+            "ar": "Sicilienne"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, câpres, anchois, persil, olives",
+            "en": "Tomato sauce, mozzarella, capers, anchovies, parsley, olives",
+            "ar": "صلصة الطماطم، موزاريلا، كبر، أنشوفة، بقدونس، زيتون"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1190
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 2100
+            }
+          ]
+        },
+        {
+          "id": "barbecue",
+          "name": {
+            "fr": "Barbecue",
+            "en": "Barbecue",
+            "ar": "Barbecue"
+          },
+          "description": {
+            "fr": "Sauce barbecue, mozzarella, blanc de poulet, merguez, oignons",
+            "en": "Barbecue sauce, mozzarella, chicken breast, merguez sausage, onions",
+            "ar": "صلصة باربكيو، موزاريلا، صدر دجاج، نقانق مرقاز، بصل"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "bolognaise",
+          "name": {
+            "fr": "Bolognaise",
+            "en": "Bolognaise",
+            "ar": "Bolognaise"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, viande hachée, olives, champignons",
+            "en": "Tomato sauce, mozzarella, minced meat, olives, mushrooms",
+            "ar": "صلصة الطماطم، موزاريلا، لحم مفروم، زيتون، فطر"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "phoenicia",
+          "name": {
+            "fr": "Phoenicia",
+            "en": "Phoenicia",
+            "ar": "Phoenicia"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, merguez, lardons, jambon",
+            "en": "Tomato sauce, mozzarella, merguez sausage, bacon pieces, ham",
+            "ar": "صلصة الطماطم، موزاريلا، نقانق مرقاز، قطع لحم خنزير مقدد، هام"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "catalane",
+          "name": {
+            "fr": "Catalane",
+            "en": "Catalane",
+            "ar": "Catalane"
+          },
+          "description": {
+            "fr": "Sauce tomate, mozzarella, chorizo, oignons, poivrons, olives",
+            "en": "Tomato sauce, mozzarella, chorizo, onions, peppers, olives",
+            "ar": "صلصة الطماطم، موزاريلا، تشوريزو، بصل، فلفل، زيتون"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creme",
+      "name": {
+        "fr": "Pizzas, base crème",
+        "en": "Cream-base pizzas",
+        "ar": "بيتزا بصلصة الكريمة"
+      },
+      "priceLabels": [
+        {
+          "fr": "L",
+          "en": "L",
+          "ar": "L"
+        },
+        {
+          "fr": "XL",
+          "en": "XL",
+          "ar": "XL"
+        }
+      ],
+      "site": {
+        "tab": {
+          "fr": "Pizzas crème",
+          "en": "Cream pizzas",
+          "ar": "بيتزا بالكريمة"
+        },
+        "sizes": [
+          "30 cm",
+          "36 cm"
+        ]
+      },
+      "items": [
+        {
+          "id": "calzone-3-fromages",
+          "name": {
+            "fr": "Calzone 3 Fromages",
+            "en": "Calzone 3 Fromages",
+            "ar": "Calzone 3 Fromages"
+          },
+          "description": {
+            "fr": "Crème fraîche, mozzarella, gorgonzola, chèvre",
+            "en": "Crème fraîche, mozzarella, gorgonzola, goat’s cheese",
+            "ar": "كريمة طازجة، موزاريلا، غورغونزولا، جبنة ماعز"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "exotique",
+          "name": {
+            "fr": "Exotique",
+            "en": "Exotique",
+            "ar": "Exotique"
+          },
+          "description": {
+            "fr": "Crème fraîche, mozzarella, poulet, miel, ananas",
+            "en": "Crème fraîche, mozzarella, chicken, honey, pineapple",
+            "ar": "كريمة طازجة، موزاريلا، دجاج، عسل، أناناس"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "savoyarde",
+          "name": {
+            "fr": "Savoyarde",
+            "en": "Savoyarde",
+            "ar": "Savoyarde"
+          },
+          "description": {
+            "fr": "Crème fraîche, mozzarella, lardons, pomme de terre, oignons, reblochon",
+            "en": "Crème fraîche, mozzarella, bacon pieces, potato, onions, Reblochon",
+            "ar": "كريمة طازجة، موزاريلا، قطع لحم خنزير مقدد، بطاطا، بصل، جبنة روبلوشون"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "maroilles",
+          "name": {
+            "fr": "Maroilles",
+            "en": "Maroilles",
+            "ar": "Maroilles"
+          },
+          "description": {
+            "fr": "Crème fraîche, mozzarella, champignons, maroilles",
+            "en": "Crème fraîche, mozzarella, mushrooms, Maroilles",
+            "ar": "كريمة طازجة، موزاريلا، فطر، جبنة ماروال"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "saumon",
+          "name": {
+            "fr": "Saumon",
+            "en": "Saumon",
+            "ar": "Saumon"
+          },
+          "description": {
+            "fr": "Crème fraîche, mozzarella, ail, saumon fumé, champignons, persil",
+            "en": "Crème fraîche, mozzarella, garlic, smoked salmon, mushrooms, parsley",
+            "ar": "كريمة طازجة، موزاريلا، ثوم، سلمون مدخّن، فطر، بقدونس"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "chevre-miel",
+          "name": {
+            "fr": "Chèvre Miel",
+            "en": "Chèvre Miel",
+            "ar": "Chèvre Miel"
+          },
+          "description": {
+            "fr": "Crème fraîche, mozzarella, fromage de chèvre, miel",
+            "en": "Crème fraîche, mozzarella, goat’s cheese, honey",
+            "ar": "كريمة طازجة، موزاريلا، جبنة ماعز، عسل"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        },
+        {
+          "id": "kebab",
+          "name": {
+            "fr": "Kebab",
+            "en": "Kebab",
+            "ar": "Kebab"
+          },
+          "description": {
+            "fr": "Crème fraîche, mozzarella, viande kebab, oignons, origan",
+            "en": "Crème fraîche, mozzarella, kebab meat, onions, oregano",
+            "ar": "كريمة طازجة، موزاريلا، لحم كباب، بصل، أوريغانو"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "L",
+                "en": "L",
+                "ar": "L"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "XL",
+                "en": "XL",
+                "ar": "XL"
+              },
+              "amount": 1800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libanais",
+      "name": {
+        "fr": "Spécialités libanaises",
+        "en": "Lebanese specialities",
+        "ar": "أطباق لبنانية"
+      },
+      "site": {
+        "tab": {
+          "fr": "Spécialités libanaises",
+          "en": "Lebanese dishes",
+          "ar": "أطباق لبنانية"
+        }
+      },
+      "items": [
+        {
+          "id": "jebneh",
+          "name": {
+            "fr": "Jebneh",
+            "en": "Jebneh",
+            "ar": "Jebneh"
+          },
+          "description": {
+            "fr": "Pâte à pizza, fromage, ketchup",
+            "en": "Pizza dough, cheese, ketchup",
+            "ar": "عجينة بيتزا، جبنة، كاتشب"
+          },
+          "prices": [
+            {
+              "amount": 800
+            }
+          ]
+        },
+        {
+          "id": "lahem-baajin",
+          "name": {
+            "fr": "Lahem Baajin",
+            "en": "Lahem Baajin",
+            "ar": "Lahem Baajin"
+          },
+          "description": {
+            "fr": "Viande hachée avec mélange d’épices, tomates, oignons",
+            "en": "Minced meat with spices, tomatoes, onions",
+            "ar": "لحم مفروم مع خلطة بهارات، طماطم، بصل"
+          },
+          "prices": [
+            {
+              "amount": 890
+            }
+          ]
+        },
+        {
+          "id": "fatayer",
+          "name": {
+            "fr": "Fatayer",
+            "en": "Fatayer",
+            "ar": "Fatayer"
+          },
+          "description": {
+            "fr": "Épinards, tomates, oignons, épices",
+            "en": "Spinach, tomatoes, onions, spices",
+            "ar": "سبانخ، طماطم، بصل، بهارات"
+          },
+          "prices": [
+            {
+              "amount": 990
+            }
+          ]
+        },
+        {
+          "id": "manouche",
+          "name": {
+            "fr": "Man’ouché",
+            "en": "Man’ouché",
+            "ar": "Man’ouché"
+          },
+          "description": {
+            "fr": "Pâte à pizza, thym, sésame, huile d’olive",
+            "en": "Pizza dough, thyme, sesame, olive oil",
+            "ar": "عجينة بيتزا، زعتر، سمسم، زيت زيتون"
+          },
+          "prices": [
+            {
+              "amount": 700
+            }
+          ]
+        },
+        {
+          "id": "manouche-fromage",
+          "name": {
+            "fr": "Man’ouché fromage",
+            "en": "Man’ouché fromage",
+            "ar": "Man’ouché fromage"
+          },
+          "description": {
+            "fr": "Pâte à pizza, fromage, thym, sésame, huile d’olive",
+            "en": "Pizza dough, cheese, thyme, sesame, olive oil",
+            "ar": "عجينة بيتزا، جبنة، زعتر، سمسم، زيت زيتون"
+          },
+          "prices": [
+            {
+              "amount": 890
+            }
+          ]
+        },
+        {
+          "id": "manouche-veggie",
+          "name": {
+            "fr": "Man’ouché veggie",
+            "en": "Man’ouché veggie",
+            "ar": "Man’ouché veggie"
+          },
+          "description": {
+            "fr": "Pâte à pizza, tomates, olives, concombre, thym, sésame, menthe, huile d’olive",
+            "en": "Pizza dough, tomatoes, olives, cucumber, thyme, sesame, mint, olive oil",
+            "ar": "عجينة بيتزا، طماطم، زيتون، خيار، زعتر، سمسم، نعناع، زيت زيتون"
+          },
+          "prices": [
+            {
+              "amount": 890
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pates",
+      "name": {
+        "fr": "Pâtes",
+        "en": "Pasta",
+        "ar": "باستا"
+      },
+      "items": [
+        {
+          "id": "pates-bolognaise",
+          "name": {
+            "fr": "Bolognaise",
+            "en": "Bolognaise",
+            "ar": "Bolognaise"
+          },
+          "description": {
+            "fr": "Bœuf, oignons, sauce tomate cuisinée, parmesan",
+            "en": "Beef, onions, cooked tomato sauce, Parmesan",
+            "ar": "لحم بقري، بصل، صلصة طماطم مطبوخة، بارميزان"
+          },
+          "prices": [
+            {
+              "amount": 990
+            }
+          ]
+        },
+        {
+          "id": "carbonara",
+          "name": {
+            "fr": "Carbonara",
+            "en": "Carbonara",
+            "ar": "Carbonara"
+          },
+          "description": {
+            "fr": "Crème fraîche, lardons, parmesan",
+            "en": "Crème fraîche, bacon pieces, Parmesan",
+            "ar": "كريمة طازجة، قطع لحم خنزير مقدد، بارميزان"
+          },
+          "prices": [
+            {
+              "amount": 990
+            }
+          ]
+        },
+        {
+          "id": "poulet",
+          "name": {
+            "fr": "Poulet",
+            "en": "Poulet",
+            "ar": "Poulet"
+          },
+          "description": {
+            "fr": "Crème fraîche, poulet, champignons, parmesan",
+            "en": "Crème fraîche, chicken, mushrooms, Parmesan",
+            "ar": "كريمة طازجة، دجاج، فطر، بارميزان"
+          },
+          "prices": [
+            {
+              "amount": 990
+            }
+          ]
+        },
+        {
+          "id": "pates-3-fromages",
+          "name": {
+            "fr": "3 Fromages",
+            "en": "3 Fromages",
+            "ar": "3 Fromages"
+          },
+          "description": {
+            "fr": "Crème fraîche, bleu, chèvre, parmesan",
+            "en": "Crème fraîche, blue cheese, goat’s cheese, Parmesan",
+            "ar": "كريمة طازجة، جبنة زرقاء، جبنة ماعز، بارميزان"
+          },
+          "prices": [
+            {
+              "amount": 990
+            }
+          ]
+        },
+        {
+          "id": "pates-saumon",
+          "name": {
+            "fr": "Saumon",
+            "en": "Saumon",
+            "ar": "Saumon"
+          },
+          "description": {
+            "fr": "Crème fraîche, saumon, champignons, parmesan",
+            "en": "Crème fraîche, salmon, mushrooms, Parmesan",
+            "ar": "كريمة طازجة، سلمون، فطر، بارميزان"
+          },
+          "prices": [
+            {
+              "amount": 990
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "name": {
+        "fr": "Desserts",
+        "en": "Desserts",
+        "ar": "حلويات"
+      },
+      "items": [
+        {
+          "id": "tiramisu-fait-maison",
+          "name": {
+            "fr": "Tiramisu fait maison",
+            "en": "Tiramisu fait maison",
+            "ar": "Tiramisu fait maison"
+          },
+          "prices": [
+            {
+              "amount": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boissons",
+      "name": {
+        "fr": "Boissons",
+        "en": "Drinks",
+        "ar": "مشروبات"
+      },
+      "photos": false,
+      "items": [
+        {
+          "id": "verre-de-vin",
+          "name": {
+            "fr": "Verre de vin",
+            "en": "Verre de vin",
+            "ar": "Verre de vin"
+          },
+          "prices": [
+            {
+              "amount": 400
+            }
+          ]
+        },
+        {
+          "id": "biere-25-cl",
+          "name": {
+            "fr": "Bière 25 cl",
+            "en": "Bière 25 cl",
+            "ar": "Bière 25 cl"
+          },
+          "prices": [
+            {
+              "amount": 350
+            }
+          ]
+        },
+        {
+          "id": "bouteille-de-vin-75-cl",
+          "name": {
+            "fr": "Bouteille de vin 75 cl",
+            "en": "Bouteille de vin 75 cl",
+            "ar": "Bouteille de vin 75 cl"
+          },
+          "prices": [
+            {
+              "amount": 1600
+            }
+          ]
+        },
+        {
+          "id": "eau-50-cl",
+          "name": {
+            "fr": "Eau 50 cl",
+            "en": "Eau 50 cl",
+            "ar": "Eau 50 cl"
+          },
+          "prices": [
+            {
+              "amount": 150
+            }
+          ]
+        },
+        {
+          "id": "soda-33-cl",
+          "name": {
+            "fr": "Soda 33 cl",
+            "en": "Soda 33 cl",
+            "ar": "Soda 33 cl"
+          },
+          "prices": [
+            {
+              "amount": 190
+            }
+          ]
+        },
+        {
+          "id": "red-bull",
+          "name": {
+            "fr": "Red Bull",
+            "en": "Red Bull",
+            "ar": "Red Bull"
+          },
+          "prices": [
+            {
+              "amount": 350
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offres",
+      "name": {
+        "fr": "Offres",
+        "en": "Offers",
+        "ar": "عروض"
+      },
+      "photos": false,
+      "items": [
+        {
+          "id": "enfants",
+          "name": {
+            "fr": "Enfants",
+            "en": "Enfants",
+            "ar": "Enfants"
+          },
+          "description": {
+            "fr": "Une petite pizza et une boisson",
+            "en": "One small pizza and a drink",
+            "ar": "بيتزا صغيرة ومشروب"
+          },
+          "prices": [
+            {
+              "amount": 850
+            }
+          ]
+        },
+        {
+          "id": "etudiants",
+          "name": {
+            "fr": "Étudiants",
+            "en": "Étudiants",
+            "ar": "Étudiants"
+          },
+          "description": {
+            "fr": "Une petite pizza et une boisson",
+            "en": "One small pizza and a drink",
+            "ar": "بيتزا صغيرة ومشروب"
+          },
+          "prices": [
+            {
+              "amount": 1090
+            }
+          ]
+        },
+        {
+          "id": "offre-du-soir",
+          "name": {
+            "fr": "Offre du soir",
+            "en": "Offre du soir",
+            "ar": "Offre du soir"
+          },
+          "description": {
+            "fr": "Une bouteille de soft (1,5 L) offerte pour deux pizzas XL achetées. Offre valable jusqu’à 23h.",
+            "en": "One free 1.5 L soft drink with two XL pizzas. Available until 23:00.",
+            "ar": "زجاجة مشروب غازي (1.5 لتر) مجاناً عند شراء بيتزا عدد 2 بحجم XL. العرض حتى الساعة 23:00."
+          },
+          "prices": []
+        }
+      ]
+    }
+  ]
+}

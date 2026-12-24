@@ -2,28 +2,17 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { business } from './business.mjs';
 import { languages, copy } from './copy.mjs';
-import { menu } from './menu.mjs';
+import './carte.mjs';
 import { openingAt } from '../public/opening.mjs';
 
-assert.equal(new Set(menu.map(group => group.id)).size, menu.length);
-for (const section of menu) {
-  for (const [name,description,first,second,id] of section.items) {
-    assert.ok(name && typeof description === 'string');
-    assert.ok(first === null || (Number.isFinite(first) && first >= 0));
-    assert.ok(section.sizes ? Number.isFinite(second) && second >= first : second === undefined);
-    if (id) await access(`public/images/${id}.webp`);
-  }
-}
 for (const lang of Object.keys(languages)) {
   assert.deepEqual(Object.keys(copy[lang]).sort(), Object.keys(copy.fr).sort());
-  assert.equal(copy[lang].categories.length,menu.length);
-  assert.equal(copy[lang].categoryLong.length,menu.length);
   for (const page of ['', 'carte/']) {
     const file = await readFile(`dist/${lang === 'fr' ? '' : lang+'/'}${page}index.html`,'utf8');
     assert.ok(file.includes(`<html lang="${lang}" dir="${languages[lang].dir}">`));
     const schema = JSON.parse(file.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
     assert.equal(schema.name,business.name);
-    for (const [,asset] of file.matchAll(/(?:src|href)="(\/(?:fonts|images)\/[^"]+)"/g)) await access('dist'+asset);
+    for (const [,asset] of file.matchAll(/(?:src|href)="(\/(?:fonts|images|carte-photos)\/[^"]+)"/g)) await access('dist'+asset);
   }
 }
 const paris = iso => openingAt(new Date(iso),business.hours,business.timeZone);
