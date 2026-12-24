@@ -126,7 +126,6 @@ function home(lang) {
 <div class="hero-meta"><a class="hero-rating" href="#avis"><span aria-hidden="true">★</span> <b>${rating}</b> <span>Google</span></a></div></div>
 <figure class="hero-figure"><div class="arch-frame"><div class="arch-photo">${img('hero',c.heroAlt,'fetchpriority="high" width="1300" height="1000"')}</div>
 <div class="stamp">${star}<span>${c.stamp.join('<br>')}</span>${star}</div></div>
-<figcaption><span>${c.photoCaption}</span></figcaption>
 </figure></div></section>
 <div class="signatures section" id="signatures"><div class="wrap"><div class="section-heading">${headline('h2',c.signatures)}<p>${c.signaturesLead}</p></div>
 <div class="signature-grid">${signatures.map(([name,description,first,,id])=>`<article class="signature">

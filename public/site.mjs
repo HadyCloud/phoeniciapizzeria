@@ -38,7 +38,7 @@ nav.addEventListener('close',() => {
   toggle.setAttribute('aria-expanded','false');
   toggle.focus();
 });
-matchMedia('(max-width:740px)').addEventListener('change', event => {
+matchMedia('(max-width:900px)').addEventListener('change', event => {
   if (!event.matches && nav.open) nav.close();
 });
 
