@@ -42,20 +42,6 @@ matchMedia('(max-width:740px)').addEventListener('change', event => {
   if (!event.matches && nav.open) nav.close();
 });
 
-const slider = document.querySelector('[data-slider]');
-if (slider) {
-  const images = [...slider.querySelectorAll('.arch-photo img')];
-  let selected = 0;
-  function show(step) {
-    images[selected].hidden = true;
-    selected = (selected + images.length + step) % images.length;
-    images[selected].hidden = false;
-    slider.querySelector('[data-slide-count]').textContent = `${String(selected+1).padStart(2,'0')} / ${String(images.length).padStart(2,'0')}`;
-  }
-  slider.querySelector('[data-prev]').addEventListener('click',() => show(-1));
-  slider.querySelector('[data-next]').addEventListener('click',() => show(1));
-}
-
 const photos = [...document.querySelectorAll('[data-photo]')];
 const lightbox = document.querySelector('#photo-dialog');
 const lightImage = lightbox.querySelector('img');

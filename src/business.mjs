@@ -33,13 +33,3 @@ export const business = {
   facebook: 'https://www.facebook.com/Phoeniciapizzeria.lille',
   legal: { name: 'PHOENICIA SAS', siren: '911 504 603', siret: '911 504 603 00018' },
 };
-
-export const reviews = [
-  { author: 'Manuel T.', stars: 5, quote: 'Personnel très sympa, les pizzas sont très bonnes avec une pâte très fine.', lang: 'fr' },
-  { author: 'Jérôme K.', stars: 5, quote: 'Une équipe souriante et des pizzas délicieuses !', lang: 'fr' },
-  { author: 'Hazel R.', stars: 5, quote: 'nous sommes très ravis du service plus que aimable, et les pizzas sont vraiment délicieuse', lang: 'fr', excerpt: true },
-  { author: 'Maryse L.', stars: 5, quote: 'Une très bonne surprise ! Pizza d’avant concert. Service rapide et agréable. Très bonnes pizzas.', lang: 'fr', excerpt: true },
-  { author: 'Béatrice T.', stars: 4, quote: 'Pizzas excellentes. Pâte fine et maison et service très rapide', lang: 'fr' },
-  { author: 'M', stars: 5, quote: 'Nice simple but delicious pizza. Great prices', lang: 'en' },
-  { author: 'AW M', stars: 5, quote: 'Excellent pizzas for a reasonable price. Owners are very nice and friendly.', lang: 'en', excerpt: true },
-].map(review => ({ ...review, source: business.official }));

@@ -1,5 +1,5 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
-import { business as b, reviews } from './business.mjs';
+import { business as b } from './business.mjs';
 import { menu, signatures } from './menu.mjs';
 import { copy, languages } from './copy.mjs';
 import { menuDescription } from './menu-locales.mjs';
@@ -28,7 +28,6 @@ const status = () => `<span class="status" data-status hidden>${statusInner}</sp
 const img = (id, alt, attrs = '') => `<img src="/images/${id}.webp" alt="${e(alt)}" ${attrs}>`;
 const address = () => `<span dir="ltr">${b.street}<br>${b.cityLine}, France</span>`;
 const phone = () => `<a class="phone" href="${b.tel}" dir="ltr">${b.phone}</a>`;
-const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 const weekday = (i, lang) => new Intl.DateTimeFormat(lang, { weekday:'long', timeZone:'UTC' }).format(new Date(Date.UTC(2026, 11, 7 + i)));
 const price = (amount, lang) => new Intl.NumberFormat(lang === 'ar' ? 'ar-FR' : languages[lang].tag, { style:'currency', currency:'EUR' }).format(amount);
 const time = (value, c) => {
@@ -37,8 +36,6 @@ const time = (value, c) => {
 };
 const intervals = (hours, c) => hours.map(([start,end]) => `${time(start,c)}–${time(end,c)}`).join(' · ');
 const photoCopy = {
-  facade: ['Devanture ardoise et enseigne au cèdre vert, rue Solférino','Slate storefront and green cedar sign on Rue Solférino','واجهة المطعم الداكنة وشعار الأرزة الخضراء في شارع سولفيرينو'],
-  salle: ['Tables près de la baie vitrée de la pizzeria','Tables by the pizzeria’s front window','طاولات بجانب النافذة الأمامية للمطعم'],
   margherita:['Pizza Margherita garnie de feuilles de basilic','Margherita pizza topped with basil leaves','بيتزا مارغريتا بأوراق الريحان'],
   vegetarienne:['Pizza aux poivrons, tomates et olives','Pizza with peppers, tomatoes and olives','بيتزا بالفلفل والطماطم والزيتون'],
   calzone:['Calzone doré avec une salade en accompagnement','Golden calzone with a side salad','كالزوني ذهبي مع سلطة جانبية'],
@@ -112,7 +109,7 @@ function location(lang) {
 <span dir="ltr">${b.street}<br><small>${b.cityLine}</small></span>
 <button class="button button-outline" data-map-button type="button" hidden>${c.mapButton}${icon('arrow')}</button>
 ${textLink(b.google.directions,c.mapFallback,'external')}</div></div>
-<div class="visit-card">${eyebrow(c.findLabel)}${headline('h2',c.findTitle)}
+<div class="visit-card">${headline('h2',c.findTitle)}
 <dl class="visit-facts"><div><dt>${c.address}</dt><dd>${address()}</dd></div><div><dt>${c.phone}</dt><dd>${phone()}</dd></div><div><dt>${c.hours} · ${c.daily}</dt><dd>${intervals(b.hours[0],c)}</dd></div></dl>
 <div class="visit-status">${status()}<a class="hours-source" href="${e(b.google.profile)}">${c.hoursSource}</a></div>
 <div class="buttons">${button(b.google.directions,c.directions,'primary','pin')}${textLink(b.google.profile,c.google,'external')}</div></div>
@@ -121,25 +118,23 @@ ${textLink(b.google.directions,c.mapFallback,'external')}</div></div>
 
 function home(lang) {
   const c = copy[lang];
-  const heroIds = ['hero','facade','salle'];
   const rating = b.google.rating.toLocaleString(languages[lang].tag);
   return `<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy">${headline('h1',[c.heroName,c.heroPunch])}<p class="hero-lead">${c.heroLead}</p>
+<div class="hero-copy">${headline('h1',[c.heroName,c.heroPunch])}
 <div class="buttons">${button(path(lang,'carte'),c.discover)}${button(b.google.directions,c.visit,'outline','pin')}</div>
-<div class="hero-meta">${status()}<a class="hero-rating" href="#avis"><span aria-hidden="true">★</span> <b>${rating}</b> <span>Google</span></a></div></div>
-<figure class="hero-figure" data-slider aria-label="${c.photoControls}"><div class="arch-frame"><div class="arch-photo">${heroIds.map((id,i)=>img(id,id==='hero'?c.heroAlt:photoAlt(id,lang),i===0?'fetchpriority="high" width="1300" height="1000"':'hidden loading="lazy" decoding="async"')).join('')}</div>
+<div class="hero-meta"><a class="hero-rating" href="#avis"><span aria-hidden="true">★</span> <b>${rating}</b> <span>Google</span></a></div></div>
+<figure class="hero-figure"><div class="arch-frame"><div class="arch-photo">${img('hero',c.heroAlt,'fetchpriority="high" width="1300" height="1000"')}</div>
 <div class="stamp">${star}<span>${c.stamp.join('<br>')}</span>${star}</div></div>
-<figcaption><span>${c.photoCaption}</span><span class="slider-controls"><button type="button" data-prev aria-label="${c.previous}">${icon('left')}</button><span data-slide-count aria-live="polite">01 / 03</span><button type="button" data-next aria-label="${c.next}">${icon('chevron')}</button></span></figcaption>
+<figcaption><span>${c.photoCaption}</span></figcaption>
 </figure></div></section>
 <div class="signatures section" id="signatures"><div class="wrap"><div class="section-heading">${headline('h2',c.signatures)}<p>${c.signaturesLead}</p></div>
 <div class="signature-grid">${signatures.map(([name,description,first,,id])=>`<article class="signature">
 <a class="signature-photo" href="${path(lang,'carte')}?cat=tomate#${id}" aria-label="${e(name)} · ${c.nav[1]}">${img(id,photoAlt(id,lang),'loading="lazy" width="750" height="600"')}</a>
 <div class="dish-line"><h3 lang="fr">${e(name)}</h3><span>${c.from} <b>${price(first,lang)}</b></span></div></article>`).join('')}</div>
 <div class="section-end">${button(path(lang,'carte'),c.fullMenu,'outline')}</div></div></div>
-<section class="reviews section" id="avis"><div class="wrap"><div class="reviews-grid"><div>${eyebrow(c.reviewsLabel)}${headline('h2',c.reviewsTitle)}
+<section class="reviews section" id="avis"><div class="wrap reviews-inner">${eyebrow(c.reviewsLabel)}${headline('h2',c.reviewsTitle)}
 <div class="rating-box"><span class="stars" aria-hidden="true">★★★★★</span><strong>${rating}<small>/5</small></strong><span>${c.reviewsCount(b.google.count)}</span></div>
-<div class="review-links">${textLink(b.google.review,c.leaveReview,'external')}${textLink(b.google.reviews,c.readReviews,'external')}</div></div>
-<div class="review-list">${reviews.map(r=>`<article class="review"><span class="stars" aria-label="${c.reviewStars(r.stars)}">${stars(r.stars)}</span><blockquote lang="${r.lang}" dir="ltr">« ${r.excerpt && r.author==='Hazel R.'?'… ':''}${e(r.quote)}${r.excerpt?' …':''} »</blockquote><div><cite>${e(r.author)}</cite><span>Google</span></div></article>`).join('')}</div></div></div></section>
+<div class="review-links">${button(b.google.review,c.leaveReview,'gold','external')}${textLink(b.google.reviews,c.readReviews,'external')}</div></div></section>
 ${location(lang)}`;
 }
 
@@ -149,7 +144,7 @@ function photoButton(id, alt, caption = alt) {
 
 function menuPage(lang) {
   const c = copy[lang];
-  return `<section class="page-hero"><div class="wrap">${eyebrow(b.name)}${headline('h1',c.menuTitle)}<p>${c.menuLead}</p><div class="buttons">${button(b.google.review,c.leaveReview,'primary','external')}</div></div></section>
+  return `<section class="page-hero"><div class="wrap">${headline('h1',c.menuTitle)}<div class="buttons">${button(b.google.review,c.leaveReview,'primary','external')}</div></div></section>
 <div class="category-bar"><nav class="wrap categories" aria-label="${c.menuNav}">${menu.map((category,i)=>`<a href="#${category.id}"><span>${romans[i]}</span>${c.categories[i]}</a>`).join('')}</nav></div>
 <div class="section menu-body"><div class="wrap menu-layout"><div>${menu.map((category,i)=>`<section class="menu-category" id="${category.id}">${eyebrow(romans[i])}<h2>${c.categoryLong[i]}</h2>${category.id==='pates'?`<p>${c.pastaNote}</p>`:''}
 ${category.sizes?`<div class="size-key"><span>L · 30 cm</span><span>XL · 36 cm</span></div>`:''}
