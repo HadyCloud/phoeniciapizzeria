@@ -121,7 +121,7 @@ function home(lang) {
   const c = copy[lang];
   const rating = b.google.rating.toLocaleString(languages[lang].tag);
   return `<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy">${headline('h1',[c.heroName,c.heroPunch])}
+<div class="hero-copy">${headline('h1',[c.heroName,c.heroPunch])}<p class="hero-lead">${c.heroTagline}</p>
 <div class="buttons">${button(path(lang,'carte'),c.discover)}${button(b.google.directions,c.visit,'outline','pin')}</div>
 <div class="hero-meta"><a class="hero-rating" href="#avis"><span aria-hidden="true">★</span> <b>${rating}</b> <span>Google</span></a></div></div>
 <figure class="hero-figure"><div class="arch-frame"><div class="arch-photo">${img('hero',c.heroAlt,'fetchpriority="high" width="1300" height="1000"')}</div>
@@ -133,7 +133,7 @@ function home(lang) {
 <a class="signature-photo" href="${path(lang,'carte')}?cat=tomate#${id}" aria-label="${e(name)} · ${c.nav[1]}">${img(id,photoAlt(id,lang),'loading="lazy" width="750" height="600"')}</a>
 <div class="dish-line"><h3 lang="fr">${e(name)}</h3><span>${c.from} <b>${price(first,lang)}</b></span></div></article>`).join('')}</div>
 <div class="section-end">${button(path(lang,'carte'),c.fullMenu,'outline')}</div></div></div>
-<section class="reviews section" id="avis"><div class="wrap"><div class="reviews-grid"><div>${eyebrow(c.reviewsLabel)}${headline('h2',c.reviewsTitle)}
+<section class="reviews section" id="avis"><div class="wrap"><div class="reviews-grid"><div>${headline('h2',c.reviewsTitle)}
 <div class="rating-box"><span class="stars" aria-hidden="true">★★★★★</span><strong>${rating}<small>/5</small></strong><span>${c.reviewsCount(b.google.count)}</span></div>
 <div class="review-links">${button(b.google.review,c.leaveReview,'gold','external')}</div></div>
 <div class="review-list">${reviews.map(r=>`<article class="review"><span class="stars" aria-label="${c.reviewStars(r.stars)}">${stars(r.stars)}</span><blockquote lang="${r.lang}" dir="ltr">« ${r.excerpt && r.author==='Hazel R.'?'… ':''}${e(r.quote)}${r.excerpt?' …':''} »</blockquote><div><cite>${e(r.author)}</cite><span>Google</span></div></article>`).join('')}</div></div></div></section>
