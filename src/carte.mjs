@@ -1,6 +1,6 @@
-// The menu: content/carte.json. The restaurateur edits it from « Ma carte » on locabey.com (repo HadyCloud/reservations,
-// which owns the format): each publication there is a commit here, of this file and of public/carte-photos/ only.
-// It can also be edited by hand (prices in cents): the platform starts again from what is on GitHub.
+// The menu: content/carte.json. The restaurateur edits it in Locabey Editor (repo HadyCloud/locabey-editor, which owns
+// the format): each publication there is a commit here, of this file and of public/carte-photos/ only.
+// It can also be edited by hand (prices in cents): the editor starts again from what is on GitHub.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 

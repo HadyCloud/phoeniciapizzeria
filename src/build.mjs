@@ -42,7 +42,7 @@ const photoCopy = {
   'public/images/calzone.webp':['Calzone doré avec une salade en accompagnement','Golden calzone with a side salad','كالزوني ذهبي مع سلطة جانبية'],
   'public/images/fresh-pizza.webp':['Pizza garnie de roquette et de tomates','Pizza topped with rocket and tomatoes','بيتزا بالجرجير والطماطم'],
 };
-// A photo sent from locabey.com has no description of its own: the name of the dish instead.
+// A photo sent from Locabey Editor has no description of its own: the name of the dish instead.
 const photoAlt = ({ photo, name }, lang) => photoCopy[photo.large]?.[Object.keys(languages).indexOf(lang)] ?? menuText(name,lang);
 const photoUrl = file => file.replace(/^public/,'');
 // A text of the menu. Until it is translated, the French one, marked as French.

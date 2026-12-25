@@ -14,7 +14,7 @@ Les coordonnées et horaires sont dans `src/business.mjs`, les textes dans `src/
 
 ## La carte
 
-La carte est dans `content/carte.json`. Le restaurateur la modifie depuis « Ma carte » sur locabey.com : chaque publication est un commit de ce fichier et de `public/carte-photos/`, rien d’autre. On peut aussi le modifier à la main (prix en centimes), la plateforme repart toujours de la version GitHub.
+La carte est dans `content/carte.json`. Le restaurateur la modifie dans Locabey Editor, https://editor.locabey.com (dépôt `HadyCloud/locabey-editor`) : chaque publication est un commit de ce fichier et de `public/carte-photos/`, rien d’autre. On peut aussi le modifier à la main (prix en centimes), l’éditeur repart toujours de la version GitHub.
 
 `src/carte.mjs` lit ce fichier et arrête la construction s’il n’est pas valide. Le site en ligne reste alors comme il est.
 
