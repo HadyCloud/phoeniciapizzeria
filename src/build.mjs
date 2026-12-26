@@ -1,12 +1,11 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { business as b, reviews } from './business.mjs';
-import { menu, signatures } from './menu.mjs';
+import { menu, signatures, menuText, translation } from './carte.mjs';
 import { copy, languages } from './copy.mjs';
-import { menuDescription } from './menu-locales.mjs';
 
 const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : '';
 const pages = ['', 'carte'];
-const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const path = (lang, page = '') => '/' + [lang === 'fr' ? '' : lang, page].filter(Boolean).join('/');
 const e = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
 const icons = {
@@ -25,24 +24,36 @@ const headline = (tag, [first, second]) => `<${tag} class="headline">${e(first)}
 const eyebrow = label => `<p class="eyebrow">${star}${e(label)}</p>`;
 const statusInner = '<span class="status-dot"></span><span data-status-text></span>';
 const status = () => `<span class="status" data-status hidden>${statusInner}</span>`;
-const img = (id, alt, attrs = '') => `<img src="/images/${id}.webp" alt="${e(alt)}" ${attrs}>`;
+const image = (url, alt, attrs) => `<img src="${url}" alt="${e(alt)}" ${attrs}>`;
+const img = (id, alt, attrs = '') => image(`/images/${id}.webp`,alt,attrs);
 const address = () => `<span dir="ltr">${b.street}<br>${b.cityLine}, France</span>`;
 const phone = () => `<a class="phone" href="${b.tel}" dir="ltr">${b.phone}</a>`;
 const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 const weekday = (i, lang) => new Intl.DateTimeFormat(lang, { weekday:'long', timeZone:'UTC' }).format(new Date(Date.UTC(2026, 11, 7 + i)));
-const price = (amount, lang) => new Intl.NumberFormat(lang === 'ar' ? 'ar-FR' : languages[lang].tag, { style:'currency', currency:'EUR' }).format(amount);
+const price = (cents, lang) => new Intl.NumberFormat(lang === 'ar' ? 'ar-FR' : languages[lang].tag, { style:'currency', currency:'EUR' }).format(cents / 100);
 const time = (value, c) => {
   const [h,m] = value.split(':');
   return h === '24' ? c.midnight : c.formatTime(Number(h), m);
 };
 const intervals = (hours, c) => hours.map(([start,end]) => `${time(start,c)}–${time(end,c)}`).join(' · ');
 const photoCopy = {
-  margherita:['Pizza Margherita garnie de feuilles de basilic','Margherita pizza topped with basil leaves','بيتزا مارغريتا بأوراق الريحان'],
-  vegetarienne:['Pizza aux poivrons, tomates et olives','Pizza with peppers, tomatoes and olives','بيتزا بالفلفل والطماطم والزيتون'],
-  calzone:['Calzone doré avec une salade en accompagnement','Golden calzone with a side salad','كالزوني ذهبي مع سلطة جانبية'],
-  'fresh-pizza':['Pizza garnie de roquette et de tomates','Pizza topped with rocket and tomatoes','بيتزا بالجرجير والطماطم'],
+  'public/images/margherita.webp':['Pizza Margherita garnie de feuilles de basilic','Margherita pizza topped with basil leaves','بيتزا مارغريتا بأوراق الريحان'],
+  'public/images/vegetarienne.webp':['Pizza aux poivrons, tomates et olives','Pizza with peppers, tomatoes and olives','بيتزا بالفلفل والطماطم والزيتون'],
+  'public/images/calzone.webp':['Calzone doré avec une salade en accompagnement','Golden calzone with a side salad','كالزوني ذهبي مع سلطة جانبية'],
+  'public/images/fresh-pizza.webp':['Pizza garnie de roquette et de tomates','Pizza topped with rocket and tomatoes','بيتزا بالجرجير والطماطم'],
 };
-const photoAlt = (id, lang) => photoCopy[id][Object.keys(languages).indexOf(lang)];
+// A photo sent from Locabey Editor has no description of its own: the name of the dish instead.
+const photoAlt = ({ photo, name }, lang) => photoCopy[photo.large]?.[Object.keys(languages).indexOf(lang)] ?? menuText(name,lang);
+const photoUrl = file => file.replace(/^public/,'');
+// A text of the menu. Until it is translated, the French one, marked as French.
+const menuHtml = (text, lang) => {
+  const own = translation(text,lang);
+  return own === undefined ? `<span lang="fr" dir="ltr">${e(text.fr)}</span>` : e(own);
+};
+const dishName = (dish, lang) => {
+  const name = menuText(dish.name,lang);
+  return `<h3${name === dish.name.fr ? ' lang="fr"' : ''}>${e(name)}</h3>`;
+};
 
 function layout(lang, page, content) {
   const c = copy[lang], locale = languages[lang], index = pages.indexOf(page);
@@ -65,9 +76,9 @@ function layout(lang, page, content) {
   };
   if(page === 'carte') schema.hasMenu = {
     '@type':'Menu', name:c.menuTitle.join(' '),
-    hasMenuSection:menu.map((category,i)=>({'@type':'MenuSection',name:c.categoryLong[i],
-      hasMenuItem:category.items.map(([name,description,first,second])=>({'@type':'MenuItem',name,description,
-        ...(first == null ? {} : {offers:[{'@type':'Offer',price:first,priceCurrency:'EUR',...(second ? {name:'L'}:{})},...(second ? [{'@type':'Offer',name:'XL',price:second,priceCurrency:'EUR'}]:[])]})
+    hasMenuSection:menu.map(category=>({'@type':'MenuSection',name:menuText(category.name,lang),
+      hasMenuItem:category.items.map(({name,description,prices})=>({'@type':'MenuItem',name:name.fr,description:description?.fr ?? '',
+        ...(prices.length ? {offers:prices.map(({label,amount})=>({'@type':'Offer',...(label && {name:label.fr}),price:amount / 100,priceCurrency:'EUR'}))}:{})
       }))
     }))
   };
@@ -131,9 +142,9 @@ function home(lang) {
 <div class="stamp">${star}<span>${c.stamp.join('<br>')}</span>${star}</div></div>
 </figure></div></section>
 <div class="signatures section" id="signatures"><div class="wrap"><div class="section-heading">${headline('h2',c.signatures)}<p>${c.signaturesLead}</p></div>
-<div class="signature-grid">${signatures.map(([name,description,first,,id])=>`<article class="signature">
-<a class="signature-photo" href="${path(lang,'carte')}?cat=tomate#${id}" aria-label="${e(name)} · ${c.nav[1]}">${img(id,photoAlt(id,lang),'loading="lazy" width="750" height="600"')}</a>
-<div class="dish-line"><h3 lang="fr">${e(name)}</h3><span>${c.from} <b>${price(first,lang)}</b></span></div></article>`).join('')}</div>
+<div class="signature-grid">${signatures.map(dish=>`<article class="signature">
+<a class="signature-photo" href="${path(lang,'carte')}?cat=${dish.category}#${dish.id}" aria-label="${e(menuText(dish.name,lang))} · ${c.nav[1]}">${image(photoUrl(dish.photo.large),photoAlt(dish,lang),'loading="lazy" width="750" height="600"')}</a>
+<div class="dish-line">${dishName(dish,lang)}<span>${c.from} <b>${price(Math.min(...dish.prices.map(({amount})=>amount)),lang)}</b></span></div></article>`).join('')}</div>
 <div class="section-end">${button(path(lang,'carte'),c.fullMenu,'outline')}</div></div></div>
 <section class="reviews section" id="avis"><div class="wrap"><div class="reviews-grid"><div class="reviews-intro">${headline('h2',c.reviewsTitle)}
 <div class="rating-box"><span class="stars" aria-hidden="true">★★★★★</span><strong>${rating}<small>/5</small></strong><span>${c.reviewsCount(b.google.count)}</span></div>
@@ -143,17 +154,24 @@ function home(lang) {
 ${location(lang)}`;
 }
 
-function photoButton(id, alt, caption = alt) {
-  return `<a class="photo-button" href="/images/${id}.webp" data-photo data-caption="${e(caption)}">${img(id,alt,'loading="lazy" width="760" height="620"')}</a>`;
+function menuItem(dish, category, lang) {
+  const { prices, description, addons, photo } = dish;
+  // The sizes are written once, above their prices: a dish with other prices shows their labels.
+  const inColumns = prices.length === category.priceLabels?.length && prices.every(({label},i)=>label?.fr === category.priceLabels[i].fr);
+  return `<li class="menu-item" ${photo?`id="${dish.id}"`:''}><div class="menu-item-copy"><div class="menu-line">${dishName(dish,lang)}<span class="leader" aria-hidden="true"></span>${
+    prices.map(({label,amount})=>`<span class="price">${label && !inColumns?`<small>${menuHtml(label,lang)}</small> `:''}${price(amount,lang)}</span>`).join('')}</div>${
+    description?`<p>${menuHtml(description,lang)}</p>`:''}${
+    addons?`<p>${copy[lang].extras} ${addons.map(({name,amount})=>`${menuHtml(name,lang)} <span class="extra-price" dir="ltr">+${price(amount,lang)}</span>`).join(' · ')}</p>`:''}</div>${
+    photo?`<a class="photo-button" href="${photoUrl(photo.large)}" data-photo data-caption="${e(menuText(dish.name,lang))}">${image(photoUrl(photo.small),photoAlt(dish,lang),'loading="lazy" width="760" height="620"')}</a>`:''}</li>`;
 }
 
 function menuPage(lang) {
   const c = copy[lang];
   return `<section class="page-hero"><div class="wrap">${headline('h1',c.menuTitle)}<div class="buttons">${button(b.google.review,c.leaveReview,'primary','external')}</div></div></section>
-<div class="category-bar"><nav class="wrap categories" aria-label="${c.menuNav}">${menu.map((category,i)=>`<a href="#${category.id}"><span>${romans[i]}</span>${c.categories[i]}</a>`).join('')}</nav></div>
-<div class="section menu-body"><div class="wrap menu-layout"><div>${menu.map((category,i)=>`<section class="menu-category" id="${category.id}">${eyebrow(romans[i])}<h2>${c.categoryLong[i]}</h2>${category.id==='pates'?`<p>${c.pastaNote}</p>`:''}
-${category.sizes?`<div class="size-key"><span>L · 30 cm</span><span>XL · 36 cm</span></div>`:''}
-<ul>${category.items.map(([name,description,first,second,id])=>`<li class="menu-item" ${id?`id="${id}"`:''}><div class="menu-item-copy"><div class="menu-line"><h3 lang="fr">${e(name)}</h3><span class="leader" aria-hidden="true"></span>${first!=null?`<span class="price">${price(first,lang)}</span>`:''}${second!=null?`<span class="price">${price(second,lang)}</span>`:''}</div>${description?`<p>${e(menuDescription(description,lang))}</p>`:''}</div>${id?photoButton(id,photoAlt(id,lang),name):''}</li>`).join('')}</ul>
+<div class="category-bar"><nav class="wrap categories" aria-label="${c.menuNav}">${menu.map((category,i)=>`<a href="#${category.id}"><span>${romans[i]}</span>${menuHtml(category.site?.tab ?? category.name,lang)}</a>`).join('')}</nav></div>
+<div class="section menu-body"><div class="wrap menu-layout"><div>${menu.map((category,i)=>`<section class="menu-category" id="${category.id}">${eyebrow(romans[i])}<h2>${menuHtml(category.name,lang)}</h2>${category.id==='pates'?`<p>${c.pastaNote}</p>`:''}
+${category.priceLabels?`<div class="size-key">${category.priceLabels.map((label,k)=>`<span>${[menuHtml(label,lang),category.site?.sizes?.[k]].filter(Boolean).join(' · ')}</span>`).join('')}</div>`:''}
+<ul>${category.items.map(dish=>menuItem(dish,category,lang)).join('')}</ul>
 ${category.id==='creme'?`<p class="menu-note">${c.extraNote}</p>`:''}</section>`).join('')}<p class="menu-note">${c.allergens}<br>${c.menuSource}</p></div>
 <aside class="menu-side"><div class="menu-cover">${img('hero',c.heroAlt,'loading="lazy" width="680" height="650"')}</div><div class="buttons">${button(b.tel,c.callHouse,'primary','phone')}${textLink(b.uber,c.delivery,'external')}</div></aside></div></div>`;
 }
