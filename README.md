@@ -20,4 +20,6 @@ La carte est dans `content/carte.json`. Le restaurateur la modifie dans Locabey 
 
 ## Mise en ligne
 
+`wrangler.jsonc` donne à Cloudflare le nom du Worker et le répertoire à publier. Chaque commit sur `main` met le site à jour ; les autres branches ont un aperçu, dont l’adresse s’affiche dans la pull request.
+
 Pour Cloudflare, définir le domaine public avec `SITE_URL=https://votre-domaine.fr npm run build` et publier le répertoire `dist/` comme site statique. Le fichier `404.html` doit être servi pour les routes absentes avec un statut 404. La construction sans `SITE_URL` est destinée à l’aperçu et désactive l’indexation. Vérifier les points ouverts dans les documents avant publication.

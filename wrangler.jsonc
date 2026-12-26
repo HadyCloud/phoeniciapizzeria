@@ -1,0 +1,10 @@
+{
+  // Must match the name of the Worker in the Cloudflare dashboard (Workers & Pages → phoeniciapizzeria).
+  "name": "phoeniciapizzeria",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Static site: no Worker code, only what `npm run build` writes.
+  "assets": { "directory": "./dist" },
+  // Cloudflare builds the other branches with `wrangler preview`, which needs this block, even empty.
+  "previews": {}
+}
