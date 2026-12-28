@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { business } from './business.mjs';
 import { languages, copy } from './copy.mjs';
-import './carte.mjs';
+import { ALLERGENS } from './allergens.ts';
+import { menu } from './carte.mjs';
 import { openingAt } from '../public/opening.mjs';
 
+const allergens = new Set(menu.flatMap(category => category.items.flatMap(dish => dish.allergens ?? [])));
 for (const lang of Object.keys(languages)) {
   assert.deepEqual(Object.keys(copy[lang]).sort(), Object.keys(copy.fr).sort());
   for (const page of ['', 'carte/']) {
@@ -12,6 +14,7 @@ for (const lang of Object.keys(languages)) {
     assert.ok(file.includes(`<html lang="${lang}" dir="${languages[lang].dir}">`));
     const schema = JSON.parse(file.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
     assert.equal(schema.name,business.name);
+    if (page) for (const key of allergens) assert.ok(file.includes(`</svg>${ALLERGENS[key][lang]}</li>`),`no name for the icon ${key}`);
     for (const [,asset] of file.matchAll(/(?:src|href)="(\/(?:fonts|images|carte-photos)\/[^"]+)"/g)) await access('dist'+asset);
   }
 }

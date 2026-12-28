@@ -16,7 +16,11 @@ Les coordonnées et horaires sont dans `src/business.mjs`, les textes dans `src/
 
 La carte est dans `content/carte.json`. Le restaurateur la modifie dans Locabey Editor, https://editor.locabey.com (dépôt `HadyCloud/locabey-editor`) : chaque publication est un commit de ce fichier et de `public/carte-photos/`, rien d’autre. On peut aussi le modifier à la main (prix en centimes), l’éditeur repart toujours de la version GitHub.
 
-`src/carte.mjs` lit ce fichier et arrête la construction s’il n’est pas valide. Le site en ligne reste alors comme il est.
+Les allergènes d’un plat s’affichent en icônes sous sa description, avec leurs noms en bas de la carte. Icônes et noms sont dans `src/allergens.ts`, le même fichier que dans l’éditeur. La phrase d’une catégorie (`note`), comme « Penne ou tagliatelles. », ne se change qu’à la main.
+
+`content/carte-pdf.css` est le style de la carte que le restaurateur imprime depuis l’éditeur. Le site ne s’en sert pas.
+
+`src/carte.mjs` lit `content/carte.json` et arrête la construction s’il n’est pas valide. Le site en ligne reste alors comme il est.
 
 ## Mise en ligne
 

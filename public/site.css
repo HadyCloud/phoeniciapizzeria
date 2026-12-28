@@ -160,6 +160,16 @@ ul{padding:0;margin:0;list-style:none}
 .price{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
 .extra-price{white-space:nowrap}
 .menu-note{margin-block-start:14px;color:var(--muted);font-size:.86rem}
+.allergens{color:var(--muted);font-size:.85rem}
+.allergens summary{display:flex;flex-wrap:wrap;gap:4px 12px;inline-size:fit-content;margin-inline:-10px;padding:8px 10px;list-style:none;cursor:pointer}
+.allergens summary::-webkit-details-marker{display:none}
+.allergens summary>span,.allergen-legend li{display:flex;align-items:center;gap:6px}
+.allergens span span{display:none}
+.allergens[open] span span{display:inline}
+.allergens svg,.allergen-legend svg{flex:none;color:var(--red)}
+.allergen-legend{margin-block-start:54px}
+.allergen-legend h2{color:var(--ink);font-size:1.03rem;font-weight:700}
+.allergen-legend ul{display:flex;flex-wrap:wrap;gap:8px 20px;margin-block:10px 12px}
 .menu-side{position:sticky;inset-block-start:166px}
 .menu-cover{border:1px solid var(--line);border-radius:50% 50% 8px 8px / 38% 38% 8px 8px;padding:6px}
 .menu-cover img{border-radius:inherit;inline-size:100%;block-size:auto;aspect-ratio:1/1.15}

@@ -1,4 +1,5 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { ALLERGEN_KEYS, ALLERGENS, ALLERGENS_NOTE, ALLERGENS_TITLE } from './allergens.ts';
 import { business as b, reviews } from './business.mjs';
 import { menu, signatures, menuText, translation } from './carte.mjs';
 import { copy, languages } from './copy.mjs';
@@ -154,25 +155,42 @@ function home(lang) {
 ${location(lang)}`;
 }
 
+const allergenIcon = key => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ALLERGENS[key].icon}"/></svg>`;
+// The allergens of a dish, as icons: touching them shows their names.
+function dishAllergens(keys, lang) {
+  const names = keys.map(key => e(ALLERGENS[key][lang]));
+  return `<details class="allergens"><summary aria-label="${ALLERGENS_TITLE[lang]}: ${names.join(', ')}">${
+    keys.map((key,i)=>`<span title="${names[i]}">${allergenIcon(key)}<span>${names[i]}</span></span>`).join('')}</summary></details>`;
+}
+// At the end of the menu: what the icons mean. Nothing without any.
+function allergenLegend(lang) {
+  const dishes = menu.flatMap(category => category.items);
+  const used = ALLERGEN_KEYS.filter(key => dishes.some(dish => dish.allergens?.includes(key)));
+  return used.length ? `<section class="menu-note allergen-legend"><h2>${ALLERGENS_TITLE[lang]}</h2><ul>${
+    used.map(key=>`<li>${allergenIcon(key)}${e(ALLERGENS[key][lang])}</li>`).join('')}</ul><p>${e(ALLERGENS_NOTE[lang])}</p></section>` : '';
+}
+
 function menuItem(dish, category, lang) {
-  const { prices, description, addons, photo } = dish;
+  const { prices, description, allergens, addons, photo } = dish;
   // The sizes are written once, above their prices: a dish with other prices shows their labels.
   const inColumns = prices.length === category.priceLabels?.length && prices.every(({label},i)=>label?.fr === category.priceLabels[i].fr);
   return `<li class="menu-item" ${photo?`id="${dish.id}"`:''}><div class="menu-item-copy"><div class="menu-line">${dishName(dish,lang)}<span class="leader" aria-hidden="true"></span>${
     prices.map(({label,amount})=>`<span class="price">${label && !inColumns?`<small>${menuHtml(label,lang)}</small> `:''}${price(amount,lang)}</span>`).join('')}</div>${
     description?`<p>${menuHtml(description,lang)}</p>`:''}${
+    allergens?.length?dishAllergens(allergens,lang):''}${
     addons?`<p>${copy[lang].extras} ${addons.map(({name,amount})=>`${menuHtml(name,lang)} <span class="extra-price" dir="ltr">+${price(amount,lang)}</span>`).join(' · ')}</p>`:''}</div>${
     photo?`<a class="photo-button" href="${photoUrl(photo.large)}" data-photo data-caption="${e(menuText(dish.name,lang))}">${image(photoUrl(photo.small),photoAlt(dish,lang),'loading="lazy" width="760" height="620"')}</a>`:''}</li>`;
 }
 
+// The note of a category is under its title, or under its dishes when the sizes are already above them.
 function menuPage(lang) {
   const c = copy[lang];
   return `<section class="page-hero"><div class="wrap">${headline('h1',c.menuTitle)}<div class="buttons">${button(b.google.review,c.leaveReview,'primary','external')}</div></div></section>
 <div class="category-bar"><nav class="wrap categories" aria-label="${c.menuNav}">${menu.map((category,i)=>`<a href="#${category.id}"><span>${romans[i]}</span>${menuHtml(category.site?.tab ?? category.name,lang)}</a>`).join('')}</nav></div>
-<div class="section menu-body"><div class="wrap menu-layout"><div>${menu.map((category,i)=>`<section class="menu-category" id="${category.id}">${eyebrow(romans[i])}<h2>${menuHtml(category.name,lang)}</h2>${category.id==='pates'?`<p>${c.pastaNote}</p>`:''}
+<div class="section menu-body"><div class="wrap menu-layout"><div>${menu.map((category,i)=>`<section class="menu-category" id="${category.id}">${eyebrow(romans[i])}<h2>${menuHtml(category.name,lang)}</h2>${category.note && !category.priceLabels?`<p>${menuHtml(category.note,lang)}</p>`:''}
 ${category.priceLabels?`<div class="size-key">${category.priceLabels.map((label,k)=>`<span>${[menuHtml(label,lang),category.site?.sizes?.[k]].filter(Boolean).join(' · ')}</span>`).join('')}</div>`:''}
 <ul>${category.items.map(dish=>menuItem(dish,category,lang)).join('')}</ul>
-${category.id==='creme'?`<p class="menu-note">${c.extraNote}</p>`:''}</section>`).join('')}<p class="menu-note">${c.allergens}<br>${c.menuSource}</p></div>
+${category.note && category.priceLabels?`<p class="menu-note">${menuHtml(category.note,lang)}</p>`:''}</section>`).join('')}${allergenLegend(lang)}<p class="menu-note">${c.allergens}<br>${c.menuSource}</p></div>
 <aside class="menu-side"><div class="menu-cover">${img('hero',c.heroAlt,'loading="lazy" width="680" height="650"')}</div><div class="buttons">${button(b.tel,c.callHouse,'primary','phone')}${textLink(b.uber,c.delivery,'external')}</div></aside></div></div>`;
 }
 
