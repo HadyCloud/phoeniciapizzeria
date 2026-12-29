@@ -7,5 +7,5 @@
     "start": "node src/serve.mjs",
     "check": "node src/check.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": { "node": ">=22.18" }
 }

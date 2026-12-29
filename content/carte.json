@@ -557,6 +557,11 @@
         "en": "Cream-base pizzas",
         "ar": "بيتزا بصلصة الكريمة"
       },
+      "note": {
+        "fr": "Supplément pizza, 1 € en L et 1,50 € en XL.",
+        "en": "Extra pizza toppings, €1 on L and €1.50 on XL.",
+        "ar": "إضافة للبيتزا بسعر 1 € للحجم L و1.50 € للحجم XL."
+      },
       "priceLabels": [
         {
           "fr": "L",
@@ -931,6 +936,11 @@
         "fr": "Pâtes",
         "en": "Pasta",
         "ar": "باستا"
+      },
+      "note": {
+        "fr": "Penne ou tagliatelles.",
+        "en": "Penne or tagliatelle.",
+        "ar": "بيني أو تالياتيلي."
       },
       "items": [
         {
