@@ -199,7 +199,7 @@ const ltr = text => `<bdi dir="ltr">${e(text)}</bdi>`;
 const legalLink = (url, text) => `<a href="${e(url)}" dir="ltr">${e(text)}</a>`;
 const facts = rows => `<dl>${rows.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
 const texts = list => list.filter(Boolean).map(text=>`<p>${e(text)}</p>`).join('');
-// Éditeur, hébergeur, données : chaque fait vient de business.mjs, un fait manquant s’affiche entre crochets.
+// Éditeur, hébergeur, données : chaque fait vient de business.mjs, un fait manquant est masqué.
 function legalPage(lang) {
   const c = copy[lang], t = c.legal, l = b.legal, m = l.mediator;
   const capital = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(l.capital);
@@ -212,7 +212,7 @@ function legalPage(lang) {
       [t.siret,ltr(l.siret)], [t.register,ltr(l.rcs)], [t.vat,ltr(l.vat)],
       [t.director,t.directorRole.replace('{name}',l.publisher)],
       [t.phone,legalLink(b.tel,b.phone)],
-      [t.email,b.email ? legalLink(`mailto:${b.email}`,b.email) : ltr('[EMAIL]')],
+      ...(b.email ? [[t.email,legalLink(`mailto:${b.email}`,b.email)]] : []),
     ])),
     block('hebergeur',t.host,facts([
       [t.hostName,ltr(l.host.name)], [t.address,ltr(l.host.address)],
@@ -221,10 +221,10 @@ function legalPage(lang) {
     block('propriete',t.ip,texts(t.ipTexts)),
     block('donnees',t.data,texts([t.dataIntro,...t.dataTexts])),
     block('cookies',t.cookies,texts(t.cookiesTexts)),
-    block('avis-clients',t.reviews,texts([t.reviewsText])),
-    block('mediation',t.mediation,texts([t.mediationText]) + facts([
-      [t.mediator,m ? `${ltr(m.name)}<br>${ltr(m.address)}<br>${legalLink(m.url,m.url.replace('https://',''))}` : ltr('[MEDIATEUR]')],
-    ]) + texts([t.prevail])),
+    block('avis-clients',t.reviews,texts([t.reviewsText,m ? '' : t.prevail])),
+    m ? block('mediation',t.mediation,texts([t.mediationText]) + facts([
+      [t.mediator,`${ltr(m.name)}<br>${ltr(m.address)}<br>${legalLink(m.url,m.url.replace('https://',''))}`],
+    ]) + texts([t.prevail])) : '',
   ].join('')}</div></div>`;
 }
 

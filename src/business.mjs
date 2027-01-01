@@ -32,7 +32,7 @@ export const business = {
   uber: 'https://www.ubereats.com/fr/store/phoenicia-pizzeria/M_tD9-11UI6uIx7EZH4qXA',
   facebook: 'https://www.facebook.com/Phoeniciapizzeria.lille',
   // Page /mentions-legales. Sources : Annuaire des entreprises, BODACC et VIES, 01/01/2027, à vérifier sur un Kbis récent.
-  // Un champ à null s’affiche entre crochets sur la page.
+  // Un champ à null est masqué sur la page.
   email: null,
   legal: {
     company: 'PHOENICIA',
@@ -42,7 +42,7 @@ export const business = {
     rcs: 'RCS Lille Métropole 911 504 603',
     vat: 'FR13 911504603',
     publisher: 'Nicolas Greige',
-    // Médiateur de la consommation auquel le restaurant adhère : { name, address, url }.
+    // Médiateur de la consommation auquel le restaurant adhère, obligatoire : { name, address, url }.
     mediator: null,
     host: {
       name: 'Cloudflare, Inc.',
