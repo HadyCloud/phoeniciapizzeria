@@ -5,7 +5,7 @@ import { menu, signatures, menuText, translation } from './carte.mjs';
 import { copy, languages } from './copy.mjs';
 
 const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : '';
-const pages = ['', 'carte'];
+const pages = ['', 'carte', 'mentions-legales'];
 const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const path = (lang, page = '') => '/' + [lang === 'fr' ? '' : lang, page].filter(Boolean).join('/');
 const e = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
@@ -59,7 +59,7 @@ const dishName = (dish, lang) => {
 function layout(lang, page, content) {
   const c = copy[lang], locale = languages[lang], index = pages.indexOf(page);
   const title = c.meta[index] || `404 · ${b.name}`;
-  const desc = [c.heroLead, c.menuLead][index] || c.errorLead;
+  const desc = [c.heroLead, c.menuLead, `${c.legal.title.join(' ')} · ${b.name} · ${b.street}, ${b.cityLine}`][index] || c.errorLead;
   const currentPath = path(lang, page);
   const canonical = origin && index >= 0 ? origin + currentPath : '';
   const localeLinks = Object.entries(languages).map(([key,l]) =>
@@ -106,6 +106,7 @@ ${index === -1 ? '' : `<script type="application/ld+json">${JSON.stringify(schem
 <dialog id="mobile-menu" class="mobile-menu"><div class="mobile-menu-inner"><div class="dialog-top">${logo}<button type="button" data-close aria-label="${c.close}">${icon('close')}</button></div><nav>${nav}</nav><div class="languages" role="group" aria-label="${c.language}">${localeLinks}</div><p>${address()}</p>${phone()}</div></dialog>
 </header>
 <main id="main">${content}</main>
+<footer class="site-foot"><div class="wrap"><span>© ${b.name}</span><a href="${path(lang,'mentions-legales')}" ${page === 'mentions-legales' ? 'aria-current="page"' : ''}>${c.legal.link}</a></div></footer>
 <nav class="mobile-actions" aria-label="${c.visit}"><a href="${b.tel}">${icon('phone')}${c.call}</a><a href="${e(b.google.directions)}">${icon('pin')}${c.directions}</a><a href="${path(lang,'carte')}">${icon('book')}${c.nav[1]}</a></nav>
 <dialog class="lightbox" id="photo-dialog" aria-label="${c.photoControls}"><div class="lightbox-inner"><button type="button" data-close aria-label="${c.close}">${icon('close')}</button><button type="button" data-light-prev aria-label="${c.previous}">${icon('left')}</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" data-light-next aria-label="${c.next}">${icon('chevron')}</button></div></dialog>
 </body></html>`;
@@ -190,8 +191,41 @@ function menuPage(lang) {
 <div class="section menu-body"><div class="wrap menu-layout"><div>${menu.map((category,i)=>`<section class="menu-category" id="${category.id}">${eyebrow(romans[i])}<h2>${menuHtml(category.name,lang)}</h2>${category.note && !category.priceLabels?`<p>${menuHtml(category.note,lang)}</p>`:''}
 ${category.priceLabels?`<div class="size-key">${category.priceLabels.map((label,k)=>`<span>${[menuHtml(label,lang),category.site?.sizes?.[k]].filter(Boolean).join(' · ')}</span>`).join('')}</div>`:''}
 <ul>${category.items.map(dish=>menuItem(dish,category,lang)).join('')}</ul>
-${category.note && category.priceLabels?`<p class="menu-note">${menuHtml(category.note,lang)}</p>`:''}</section>`).join('')}${allergenLegend(lang)}<p class="menu-note">${c.allergens}<br>${c.menuSource}</p></div>
+${category.note && category.priceLabels?`<p class="menu-note">${menuHtml(category.note,lang)}</p>`:''}</section>`).join('')}${allergenLegend(lang)}<p class="menu-note">${c.allergens}<br>${c.menuSource} ${c.prices}<br>${c.alcohol}</p></div>
 <aside class="menu-side"><div class="menu-cover">${img('hero',c.heroAlt,'loading="lazy" width="680" height="650"')}</div><div class="buttons">${button(b.tel,c.callHouse,'primary','phone')}${textLink(b.uber,c.delivery,'external')}</div></aside></div></div>`;
+}
+
+const ltr = text => `<bdi dir="ltr">${e(text)}</bdi>`;
+const legalLink = (url, text) => `<a href="${e(url)}" dir="ltr">${e(text)}</a>`;
+const facts = rows => `<dl>${rows.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+const texts = list => list.filter(Boolean).map(text=>`<p>${e(text)}</p>`).join('');
+// Éditeur, hébergeur, données : chaque fait vient de business.mjs, un fait manquant s’affiche entre crochets.
+function legalPage(lang) {
+  const c = copy[lang], t = c.legal, l = b.legal, m = l.mediator;
+  const capital = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(l.capital);
+  const block = (id, title, content) => `<section class="legal-block" id="${id}"><h2>${title}</h2><div>${content}</div></section>`;
+  return `<section class="page-hero"><div class="wrap">${headline('h1',t.title)}</div></section>
+<div class="section legal"><div class="wrap">${[
+    block('editeur',t.publisher,facts([
+      [t.company,`${ltr(l.company)}<br>${t.companyLine.replace('{form}',l.form).replace('{capital}',capital)}`],
+      [t.seat,`<span dir="ltr">${b.street}<br>${b.cityLine}</span>`],
+      [t.siret,ltr(l.siret)], [t.register,ltr(l.rcs)], [t.vat,ltr(l.vat)],
+      [t.director,t.directorRole.replace('{name}',l.publisher)],
+      [t.phone,legalLink(b.tel,b.phone)],
+      [t.email,b.email ? legalLink(`mailto:${b.email}`,b.email) : ltr('[EMAIL]')],
+    ])),
+    block('hebergeur',t.host,facts([
+      [t.hostName,ltr(l.host.name)], [t.address,ltr(l.host.address)],
+      [t.phone,legalLink(l.host.tel,l.host.phone)], [t.website,legalLink(l.host.url,l.host.url.replace('https://',''))],
+    ])),
+    block('propriete',t.ip,texts(t.ipTexts)),
+    block('donnees',t.data,texts([t.dataIntro,...t.dataTexts])),
+    block('cookies',t.cookies,texts(t.cookiesTexts)),
+    block('avis-clients',t.reviews,texts([t.reviewsText])),
+    block('mediation',t.mediation,texts([t.mediationText]) + facts([
+      [t.mediator,m ? `${ltr(m.name)}<br>${ltr(m.address)}<br>${legalLink(m.url,m.url.replace('https://',''))}` : ltr('[MEDIATEUR]')],
+    ]) + texts([t.prevail])),
+  ].join('')}</div></div>`;
 }
 
 await mkdir('dist',{recursive:true});
@@ -200,7 +234,7 @@ for (const lang of Object.keys(languages)) {
   for (const [i,page] of pages.entries()) {
     const dir = 'dist' + path(lang,page);
     await mkdir(dir,{recursive:true});
-    await writeFile(dir+'/index.html',layout(lang,page,[home,menuPage][i](lang)));
+    await writeFile(dir+'/index.html',layout(lang,page,[home,menuPage,legalPage][i](lang)));
   }
 }
 const fr = copy.fr;

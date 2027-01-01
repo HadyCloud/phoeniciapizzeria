@@ -9,12 +9,20 @@ import { openingAt } from '../public/opening.mjs';
 const allergens = new Set(menu.flatMap(category => category.items.flatMap(dish => dish.allergens ?? [])));
 for (const lang of Object.keys(languages)) {
   assert.deepEqual(Object.keys(copy[lang]).sort(), Object.keys(copy.fr).sort());
-  for (const page of ['', 'carte/']) {
+  assert.deepEqual(Object.keys(copy[lang].legal), Object.keys(copy.fr.legal));
+  for (const page of ['', 'carte/', 'mentions-legales/']) {
     const file = await readFile(`dist/${lang === 'fr' ? '' : lang+'/'}${page}index.html`,'utf8');
     assert.ok(file.includes(`<html lang="${lang}" dir="${languages[lang].dir}">`));
     const schema = JSON.parse(file.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
     assert.equal(schema.name,business.name);
-    if (page) for (const key of allergens) assert.ok(file.includes(`</svg>${ALLERGENS[key][lang]}</li>`),`no name for the icon ${key}`);
+    if (page === 'carte/') for (const key of allergens) assert.ok(file.includes(`</svg>${ALLERGENS[key][lang]}</li>`),`no name for the icon ${key}`);
+    const legalUrl = `${lang === 'fr' ? '' : '/'+lang}/mentions-legales`;
+    assert.ok(file.includes(`<a href="${legalUrl}"`),`no link to the legal notice on ${lang}/${page}`);
+    if (page === 'mentions-legales/') {
+      const { company, siret, rcs, vat, publisher, host } = business.legal;
+      for (const fact of [company, siret, rcs, vat, publisher, business.phone, host.name, host.phone]) assert.ok(file.includes(fact),`${fact} is missing from the legal notice`);
+      assert.ok(!file.includes('undefined'));
+    }
     for (const [,asset] of file.matchAll(/(?:src|href)="(\/(?:fonts|images|carte-photos)\/[^"]+)"/g)) await access('dist'+asset);
   }
 }

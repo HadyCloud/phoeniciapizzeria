@@ -31,7 +31,27 @@ export const business = {
   menuPdf: 'https://www.phoenicialille.com/wp-content/uploads/2025/09/Menu-Pizzas-Phoenicia-3.pdf',
   uber: 'https://www.ubereats.com/fr/store/phoenicia-pizzeria/M_tD9-11UI6uIx7EZH4qXA',
   facebook: 'https://www.facebook.com/Phoeniciapizzeria.lille',
-  legal: { name: 'PHOENICIA SAS', siren: '911 504 603', siret: '911 504 603 00018' },
+  // Page /mentions-legales. Sources : Annuaire des entreprises, BODACC et VIES, 01/01/2027, à vérifier sur un Kbis récent.
+  // Un champ à null s’affiche entre crochets sur la page.
+  email: null,
+  legal: {
+    company: 'PHOENICIA',
+    form: 'SAS',
+    capital: 1000,
+    siret: '911 504 603 00018',
+    rcs: 'RCS Lille Métropole 911 504 603',
+    vat: 'FR13 911504603',
+    publisher: 'Nicolas Greige',
+    // Médiateur de la consommation auquel le restaurant adhère : { name, address, url }.
+    mediator: null,
+    host: {
+      name: 'Cloudflare, Inc.',
+      address: '101 Townsend St., San Francisco, CA 94107, USA',
+      tel: 'tel:+16503198930',
+      phone: '+1 650 319 8930',
+      url: 'https://www.cloudflare.com',
+    },
+  },
 };
 
 export const reviews = [

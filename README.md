@@ -10,6 +10,8 @@ npm start
 
 Le serveur d’aperçu écoute sur le port 3000. Les pages françaises sont à `/` et `/carte`. Les infos pratiques (plan, horaires, itinéraire) sont en bas de l’accueil, à l’ancre `#infos`. L’anglais et l’arabe se trouvent sous `/en` et `/ar`. Un lien comme `/carte?cat=libanais` ouvre directement la catégorie.
 
+Les mentions légales sont à `/mentions-legales`, liées en bas de chaque page. Un champ manquant s’y affiche entre crochets.
+
 Les coordonnées et horaires sont dans `src/business.mjs`, les textes dans `src/copy.mjs`. Les sources et points à confirmer se trouvent dans `docs/`.
 
 ## La carte
